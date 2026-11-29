@@ -21,7 +21,9 @@ export default function Home() {
   const [preview, setPreview] = useState<any>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [hideCompleted, setHideCompleted] = useState(() => loadPreferences().hideCompleted);
-  const [sortBy, setSortBy] = useState<"date" | "priority" | "category">(() => loadPreferences().sortBy);
+  const [sortBy, setSortBy] = useState<"date" | "priority" | "category">(
+    () => loadPreferences().sortBy
+  );
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState("");
   const [customTemplates, setCustomTemplates] = useState(() => loadCustomTemplates());
@@ -71,7 +73,10 @@ export default function Home() {
         return new Date(dateB).getTime() - new Date(dateA).getTime();
       } else if (sortBy === "priority") {
         const priorityOrder = { High: 0, Medium: 1, Low: 2 };
-        return priorityOrder[a.priority as keyof typeof priorityOrder] - priorityOrder[b.priority as keyof typeof priorityOrder];
+        return (
+          priorityOrder[a.priority as keyof typeof priorityOrder] -
+          priorityOrder[b.priority as keyof typeof priorityOrder]
+        );
       } else {
         // category
         return a.category.localeCompare(b.category);
@@ -109,7 +114,7 @@ export default function Home() {
   // Simulate AI analysis for preview
   const handleContentChange = (value: string) => {
     setNoteContent(value);
-    
+
     // Show preview after 500ms of typing
     if (value.trim().length > 10) {
       setIsAnalyzing(true);
@@ -119,7 +124,7 @@ export default function Home() {
         const mockPriorities = ["Low", "Medium", "High"];
         const randomCategory = mockCategories[Math.floor(Math.random() * mockCategories.length)];
         const randomPriority = mockPriorities[Math.floor(Math.random() * mockPriorities.length)];
-        
+
         setPreview({
           category: randomCategory,
           priority: randomPriority,
@@ -181,14 +186,25 @@ export default function Home() {
       <div className="bg-black text-white min-h-screen">
         {/* Header */}
         <div className="relative overflow-hidden border-b-2 border-white p-8 md:p-12 bg-gradient-to-br from-black via-black to-red-950/30">
-          <div className="absolute -right-12 -top-16 text-[10rem] md:text-[16rem] font-bold leading-none text-white/[0.03] select-none" aria-hidden="true">01</div>
+          <div
+            className="absolute -right-12 -top-16 text-[10rem] md:text-[16rem] font-bold leading-none text-white/[0.03] select-none"
+            aria-hidden="true"
+          >
+            01
+          </div>
           <div className="relative">
-            <p className="text-red-500 text-xs font-bold tracking-[0.35em] mb-4">AI NOTE OPERATING SYSTEM</p>
-            <h1 className="text-5xl md:text-7xl font-bold mb-4 tracking-tight">CAPTURE<span className="text-red-600">.</span></h1>
+            <p className="text-red-500 text-xs font-bold tracking-[0.35em] mb-4">
+              AI NOTE OPERATING SYSTEM
+            </p>
+            <h1 className="text-5xl md:text-7xl font-bold mb-4 tracking-tight">
+              CAPTURE<span className="text-red-600">.</span>
+            </h1>
             <div className="h-1 bg-red-600 w-24 mb-4"></div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <p className="text-gray-300 text-lg">Turn raw thoughts into organized action.</p>
-              <span className="text-[10px] font-bold tracking-[0.25em] text-gray-500">AUTHOR / DR SOHIL MOMIN</span>
+              <span className="text-[10px] font-bold tracking-[0.25em] text-gray-500">
+                AUTHOR / DR SOHIL MOMIN
+              </span>
             </div>
           </div>
         </div>
@@ -235,12 +251,28 @@ export default function Home() {
           </div>
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-3">
-              <label htmlFor="note-template" className="text-xs font-bold tracking-[0.25em] text-gray-500">START FROM TEMPLATE</label>
-              <select id="note-template" value={selectedTemplate} onChange={(event) => handleTemplateChange(event.target.value)} className="focus-brutal bg-gray-950 border border-white/40 px-3 py-2 text-sm text-white min-w-56">
+              <label
+                htmlFor="note-template"
+                className="text-xs font-bold tracking-[0.25em] text-gray-500"
+              >
+                START FROM TEMPLATE
+              </label>
+              <select
+                id="note-template"
+                value={selectedTemplate}
+                onChange={(event) => handleTemplateChange(event.target.value)}
+                className="focus-brutal bg-gray-950 border border-white/40 px-3 py-2 text-sm text-white min-w-56"
+              >
                 <option value="">Blank note</option>
-                {allTemplates.map((template) => <option key={template.id} value={template.id}>{template.title} · {template.category}</option>)}
+                {allTemplates.map((template) => (
+                  <option key={template.id} value={template.id}>
+                    {template.title} · {template.category}
+                  </option>
+                ))}
               </select>
-              <span className="text-[10px] tracking-widest text-gray-600">{allTemplates.length} FORMATS</span>
+              <span className="text-[10px] tracking-widest text-gray-600">
+                {allTemplates.length} FORMATS
+              </span>
             </div>
             <Textarea
               id="note-composer"

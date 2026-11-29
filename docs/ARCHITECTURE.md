@@ -2,7 +2,7 @@
 
 # 🏛️ SmartNote Scheduler — Architecture
 
-*How the system fits together — verified against v1.0.0 source.*
+_How the system fits together — verified against v1.0.0 source._
 
 [API reference](./API.md) · [Database guide](./DATABASE.md) · [Portable apps RFC](./PORTABLE_APPS.md)
 
@@ -56,6 +56,7 @@ LLM (`_core/llm.ts` → forge API) asking for JSON:
 `{ category, priority, title, extractedDate, extractedTime }`.
 
 Robustness strategy:
+
 - Response text is regex-scraped for a JSON object (models sometimes add prose
   or markdown fences).
 - Every field has a fallback (`Thoughts` / `Medium` / `Untitled Note`).
@@ -128,20 +129,21 @@ push, email webhook, DB) are mocked at module boundaries so tests run hermetical
 
 ## Key Design Decisions
 
-| Decision | Rationale |
-|---|---|
+| Decision                                    | Rationale                                                                    |
+| ------------------------------------------- | ---------------------------------------------------------------------------- |
 | Pull-based reminders via heartbeat endpoint | Survives restarts/serverless deploys; no drift from in-process `setInterval` |
-| Delivery log with `skipped` state | Configuration gaps become visible product data, not silent failures |
-| Graceful AI degradation | Note capture must never block on LLM availability |
-| User-scoped composite indexes | Multi-tenant query performance without partitioning |
-| Provider-neutral email webhook | Swappable email vendor; app owns no SMTP credentials |
-| pnpm-patched wouter | Upstream bug workaround pinned reproducibly in `patches/` |
+| Delivery log with `skipped` state           | Configuration gaps become visible product data, not silent failures          |
+| Graceful AI degradation                     | Note capture must never block on LLM availability                            |
+| User-scoped composite indexes               | Multi-tenant query performance without partitioning                          |
+| Provider-neutral email webhook              | Swappable email vendor; app owns no SMTP credentials                         |
+| pnpm-patched wouter                         | Upstream bug workaround pinned reproducibly in `patches/`                    |
+
 ---
 
 <div align="center">
 
 **Related:** [API](./API.md) · [Database](./DATABASE.md) · [Portable Apps RFC](./PORTABLE_APPS.md) · [Enhancements](./ENHANCEMENTS.md) · [Plan](./IMPLEMENTATION_PLAN.md)
 
-*© 2026 SmartNote Scheduler contributors · PolyForm Noncommercial License 1.0.0*
+_© 2026 SmartNote Scheduler contributors · PolyForm Noncommercial License 1.0.0_
 
 </div>

@@ -19,10 +19,11 @@ export default function SearchPage() {
   const [sortBy, setSortBy] = useState<"date" | "priority" | "category">("date");
 
   // Queries
-  const { data: results = [], isLoading, refetch } = trpc.notes.search.useQuery(
-    { query: searchQuery },
-    { enabled: false }
-  );
+  const {
+    data: results = [],
+    isLoading,
+    refetch,
+  } = trpc.notes.search.useQuery({ query: searchQuery }, { enabled: false });
 
   // Filter and sort notes
   const filteredAndSortedResults = useMemo(() => {
@@ -41,7 +42,10 @@ export default function SearchPage() {
         return new Date(dateB).getTime() - new Date(dateA).getTime();
       } else if (sortBy === "priority") {
         const priorityOrder = { High: 0, Medium: 1, Low: 2 };
-        return priorityOrder[a.priority as keyof typeof priorityOrder] - priorityOrder[b.priority as keyof typeof priorityOrder];
+        return (
+          priorityOrder[a.priority as keyof typeof priorityOrder] -
+          priorityOrder[b.priority as keyof typeof priorityOrder]
+        );
       } else {
         // category
         return a.category.localeCompare(b.category);
@@ -120,11 +124,7 @@ export default function SearchPage() {
               disabled={!searchQuery.trim() || isLoading}
               className="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-2"
             >
-              {isLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                "SEARCH"
-              )}
+              {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : "SEARCH"}
             </Button>
             {hasSearched && (
               <Button
@@ -169,7 +169,8 @@ export default function SearchPage() {
           ) : (
             <div className="space-y-4">
               <h2 className="text-2xl font-bold mb-6">
-                {filteredAndSortedResults.length} {filteredAndSortedResults.length === 1 ? "RESULT" : "RESULTS"}
+                {filteredAndSortedResults.length}{" "}
+                {filteredAndSortedResults.length === 1 ? "RESULT" : "RESULTS"}
               </h2>
               {filteredAndSortedResults.map((note) => (
                 <NoteCard

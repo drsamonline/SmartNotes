@@ -72,7 +72,12 @@ function matchesWhere(whereRaw: string, row: Row, params: unknown[], pi: { i: nu
       if (String(rv) !== String(val)) return false;
     } else {
       const a = rv instanceof Date ? rv.getTime() : Number(Date.parse(String(rv)));
-      const b = val instanceof Date ? val.getTime() : typeof val === "string" ? Date.parse(val) : Number(val);
+      const b =
+        val instanceof Date
+          ? val.getTime()
+          : typeof val === "string"
+            ? Date.parse(val)
+            : Number(val);
       if (op === "<=" && !(a <= b)) return false;
       if (op === "<" && !(a < b)) return false;
       if (op === ">=" && !(a >= b)) return false;
@@ -153,7 +158,7 @@ function runFakeSql(sql: string, params: unknown[]): [unknown, unknown] {
       let inStr = false;
       for (let i = 1; i < tpl.length - 1; i++) {
         const ch = tpl[i];
-        if (ch === "'" ) inStr = !inStr;
+        if (ch === "'") inStr = !inStr;
         if (ch === "," && !inStr) {
           slots.push(cur.trim());
           cur = "";
@@ -226,8 +231,7 @@ function runFakeSql(sql: string, params: unknown[]): [unknown, unknown] {
 vi.mock("mysql2/promise", () => {
   const pool = {
     query: async (sqlOrOpts: unknown, values?: unknown[]) => {
-      const sql =
-        typeof sqlOrOpts === "string" ? sqlOrOpts : (sqlOrOpts as { sql: string }).sql;
+      const sql = typeof sqlOrOpts === "string" ? sqlOrOpts : (sqlOrOpts as { sql: string }).sql;
       return runFakeSql(sql, values ?? []);
     },
     execute: async (sql: string, values?: unknown[]) => runFakeSql(sql, values ?? []),
@@ -425,7 +429,6 @@ describe("dual-driver storage (Stage 0 gate)", () => {
     expect(user).toBeDefined();
     return { db, userId: user!.id };
   });
-
 
   // --- MySQL: production code path against the embedded SQL fake -----------
   defineContract("mysql", async () => {

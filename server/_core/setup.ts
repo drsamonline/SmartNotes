@@ -65,8 +65,7 @@ async function ensureDatabase(): Promise<string> {
 export async function runSetupWizard(): Promise<void> {
   // Auto-fallback to non-interactive when stdin is not a TTY (piped input, CI,
   // launchers) so the wizard never hangs waiting for answers it can't get.
-  const nonInteractive =
-    process.env.SMARTNOTE_SETUP_NONINTERACTIVE === "1" || !process.stdin.isTTY;
+  const nonInteractive = process.env.SMARTNOTE_SETUP_NONINTERACTIVE === "1" || !process.stdin.isTTY;
   const dataDir = getDataDir();
   console.log(`\n  SmartNote Scheduler — first-run setup`);
   console.log(`  Data directory: ${dataDir}\n`);
@@ -86,9 +85,13 @@ export async function runSetupWizard(): Promise<void> {
 
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   try {
-    console.log("  Optional integrations — press Enter to skip any of these and stay fully offline.\n");
+    console.log(
+      "  Optional integrations — press Enter to skip any of these and stay fully offline.\n"
+    );
 
-    const llmKey = (await ask(rl, "  [1/3] AI features — enter LLM API key (or Enter to skip): ")).trim();
+    const llmKey = (
+      await ask(rl, "  [1/3] AI features — enter LLM API key (or Enter to skip): ")
+    ).trim();
     if (llmKey) {
       values.set("BUILT_IN_FORGE_API_KEY", llmKey);
       const baseUrl = (await ask(rl, "        LLM base URL (Enter for default): ")).trim();
@@ -99,7 +102,9 @@ export async function runSetupWizard(): Promise<void> {
       console.log("        Offline mode: rule-based categorization only.");
     }
 
-    const webhookUrl = (await ask(rl, "  [2/3] Email reminders — email webhook URL (or Enter to skip): ")).trim();
+    const webhookUrl = (
+      await ask(rl, "  [2/3] Email reminders — email webhook URL (or Enter to skip): ")
+    ).trim();
     if (webhookUrl) {
       values.set("EMAIL_WEBHOOK_URL", webhookUrl);
       const webhookKey = (await ask(rl, "        Webhook API key (Enter for none): ")).trim();

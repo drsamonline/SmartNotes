@@ -19,9 +19,7 @@ vi.mock("./db/index", () => ({
     store.notes.push({ id, createdAt: new Date(), updatedAt: new Date(), ...data });
     return id;
   }),
-  getNoteById: vi.fn(async (id: number) =>
-    store.notes.find((n) => n.id === id) ?? null
-  ),
+  getNoteById: vi.fn(async (id: number) => store.notes.find((n) => n.id === id) ?? null),
   updateNote: vi.fn(async (id: number, data: Record<string, any>) => {
     const note = store.notes.find((n) => n.id === id);
     if (note) Object.assign(note, data);
@@ -90,9 +88,7 @@ describe("notes router — reminders follow the note", () => {
     const soon = new Date(Date.now() + 20 * 60 * 1000);
     await caller().update({ id: 1, dueDate: soon });
     expect(store.reminders).toHaveLength(1);
-    expect(new Date(store.reminders[0].reminderTime).getTime()).toBeLessThanOrEqual(
-      Date.now()
-    );
+    expect(new Date(store.reminders[0].reminderTime).getTime()).toBeLessThanOrEqual(Date.now());
   });
 
   it("cancels the reminder when the note is completed, and re-arms it when reopened", async () => {

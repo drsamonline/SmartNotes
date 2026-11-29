@@ -29,7 +29,10 @@ function parseDataDirFlag(argv: string[]): string | null {
 function defaultDataDir(): string {
   switch (process.platform) {
     case "win32":
-      return path.join(process.env.APPDATA ?? path.join(os.homedir(), "AppData", "Roaming"), "SmartNote");
+      return path.join(
+        process.env.APPDATA ?? path.join(os.homedir(), "AppData", "Roaming"),
+        "SmartNote"
+      );
     case "darwin":
       return path.join(os.homedir(), "Library", "Application Support", "SmartNote");
     default:

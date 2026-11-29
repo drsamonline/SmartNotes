@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -120,16 +120,23 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-family: "IBM Plex Sans Condensed", sans-serif;
     font-weight: 400;
     letter-spacing: -0.02em;
-    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     background-size: 32px 32px;
   }
   ::selection {
     @apply bg-red-600 text-white;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-weight: 700;
     letter-spacing: -0.03em;
   }
@@ -145,15 +152,31 @@
 
   :root:not(.dark) body {
     background-color: #f2f2ee;
-    background-image: linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
   }
 
-  :root:not(.dark) .bg-black { background-color: #f2f2ee !important; color: #111 !important; }
-  :root:not(.dark) .bg-gray-950, :root:not(.dark) .bg-gray-900 { background-color: #ffffff !important; }
-  :root:not(.dark) .text-white { color: #111 !important; }
-  :root:not(.dark) .border-white { border-color: #111 !important; }
-  :root:not(.dark) .hover\:bg-gray-900:hover { background-color: #e4e4df !important; }
-  :root:not(.dark) .placeholder-gray-500::placeholder { color: #6b6b66 !important; }
+  :root:not(.dark) .bg-black {
+    background-color: #f2f2ee !important;
+    color: #111 !important;
+  }
+  :root:not(.dark) .bg-gray-950,
+  :root:not(.dark) .bg-gray-900 {
+    background-color: #ffffff !important;
+  }
+  :root:not(.dark) .text-white {
+    color: #111 !important;
+  }
+  :root:not(.dark) .border-white {
+    border-color: #111 !important;
+  }
+  :root:not(.dark) .hover\:bg-gray-900:hover {
+    background-color: #e4e4df !important;
+  }
+  :root:not(.dark) .placeholder-gray-500::placeholder {
+    color: #6b6b66 !important;
+  }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [type="button"]:not(:disabled),
@@ -263,8 +286,23 @@
 }
 
 @media print {
-  body * { visibility: hidden !important; }
-  .markdown-print-preview, .markdown-print-preview * { visibility: visible !important; }
-  .markdown-print-preview { position: absolute; inset: 0; max-height: none !important; overflow: visible !important; border: 0 !important; color: #000 !important; background: #fff !important; }
-  .markdown-print-preview button { display: none !important; }
+  body * {
+    visibility: hidden !important;
+  }
+  .markdown-print-preview,
+  .markdown-print-preview * {
+    visibility: visible !important;
+  }
+  .markdown-print-preview {
+    position: absolute;
+    inset: 0;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  .markdown-print-preview button {
+    display: none !important;
+  }
 }

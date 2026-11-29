@@ -88,9 +88,7 @@ describe("syncNoteReminder", () => {
     expect(result.changed).toBe(true);
     expect(store.rows).toHaveLength(1);
     expect(store.rows[0].noteId).toBe(1);
-    expect(new Date(store.rows[0].reminderTime).getTime()).toBe(
-      event.getTime() - REMINDER_LEAD_MS
-    );
+    expect(new Date(store.rows[0].reminderTime).getTime()).toBe(event.getTime() - REMINDER_LEAD_MS);
   });
 
   it("is idempotent: a second identical sync writes nothing", async () => {

@@ -2,12 +2,11 @@
 
 # 🛰️ SmartNote Scheduler — API Reference
 
-*tRPC 11 · superjson · Zod-validated — exact input shapes verified from source*
+_tRPC 11 · superjson · Zod-validated — exact input shapes verified from source_
 
 [Architecture](./ARCHITECTURE.md) · [Database](./DATABASE.md) · [Backlog](./ENHANCEMENTS.md)
 
 </div>
-
 
 Base URL: `/api/trpc` (tRPC v11, superjson serialization) plus two REST
 callbacks under `/api/`.
@@ -23,6 +22,7 @@ callbacks under `/api/`.
 ## Authentication
 
 ### `auth.me` (query, public)
+
 Returns the current session user or `null`.
 
 ```ts
@@ -31,40 +31,51 @@ trpc.auth.me.useQuery();
 ```
 
 ### `auth.logout` (mutation, public)
+
 Clears the session cookie. Returns `{ success: true }`.
 
 ## Notes Router (`notes.*`)
 
 ### `notes.create` (mutation, protected)
+
 Creates a note. The raw content is analyzed by the LLM
 (`server/ai.ts::analyzeNoteContent`) which determines category, priority, and
 title, and extracts any natural-language date/time. A `reminders` row is
 scheduled 1 hour before the extracted due/scheduled time when present.
 
 **Input**
+
 ```ts
-{ content: string }            // min length 1
+{
+  content: string;
+} // min length 1
 ```
 
 **Behavior notes**
+
 - AI failures degrade gracefully to defaults: category `Thoughts`,
   priority `Medium`, title `Untitled Note`.
 - If analysis returns a date, it populates `dueDate` (Deadlines/Tasks) or
   `scheduledDate` (Schedule).
 
 ### `notes.list` (query, protected)
+
 All notes for the current user, newest first. No input.
 
 ### `notes.listByCategory` (query, protected)
+
 **Input:** `{ category: "Tasks" | "Deadlines" | "Schedule" | "Thoughts" | "Learning" }`
 
 ### `notes.get` (query, protected)
+
 **Input:** `{ id: number }` → single note or NOT_FOUND error.
 
 ### `notes.update` / `notes.updateNote` (mutations, protected)
+
 Partial update of a note owned by the caller.
 
 **Input (`update`)**
+
 ```ts
 {
   id: number;
@@ -76,44 +87,52 @@ Partial update of a note owned by the caller.
   scheduledDate?: Date | null;
 }
 ```
+
 `updateNote` is the stricter variant used by the edit modal:
 `title` and `content` are required (min length 1) along with `priority` and
 `id`. Updating dates re-schedules the associated reminder.
 
 ### `notes.toggleComplete` (mutation, protected)
+
 **Input:** `{ id: number, isCompleted: number }` (0 or 1).
 
 ### `notes.delete` (mutation, protected)
+
 **Input:** `{ id: number }`. Cascades to reminders; notification logs keep the
 row with `noteId` set to NULL.
 
 ### `notes.search` (query, protected)
+
 Case-insensitive substring match on title and content within the user's notes.
 
 **Input:** `{ query: string }`
 
 ### `notes.stats` (query, protected)
+
 Dashboard metrics for the current user: totals, completed, pending, overdue,
 and per-category counts. No input.
 
 ### `notes.notificationHistory` (query, protected)
+
 Recent delivery log entries (`sent` / `failed` / `skipped` per channel),
 bounded in size. No input.
 
 ### `notes.importBackup` (mutation, protected)
+
 Bulk restore from an exported JSON backup.
 
 **Input**
+
 ```ts
 {
   notes: Array<{
-    title: string;               // 1..255 chars
+    title: string; // 1..255 chars
     content: string;
     category: "Tasks" | "Deadlines" | "Schedule" | "Thoughts" | "Learning";
     priority: "Low" | "Medium" | "High";
     isCompleted?: number;
-    dueDate?: string | null;      // ISO 8601 datetime
-    scheduledDate?: string | null;// ISO 8601 datetime
+    dueDate?: string | null; // ISO 8601 datetime
+    scheduledDate?: string | null; // ISO 8601 datetime
   }>;
 }
 ```
@@ -121,11 +140,13 @@ Bulk restore from an exported JSON backup.
 ## REST Endpoints
 
 ### `POST /api/oauth/callback`
+
 Manus OAuth code exchange. Validates the authorization code with
 `OAUTH_SERVER_URL`, upserts the `users` row by `openId`, and sets the signed
 session cookie (`JWT_SECRET`, cookie name `app_session_id`).
 
 ### `POST /api/scheduled/process-reminders`
+
 Durable scheduler callback (intended to be invoked every minute by a platform
 Heartbeat job). It:
 
@@ -141,18 +162,19 @@ Responses: `{ processed: number }` on success; 500 with error detail on
 failure.
 
 ### `GET /api/health` (system router)
+
 tRPC `system` router exposes health/system info used by the platform runtime.
 
 ## Error Model
 
 Shared helpers in `shared/_core/errors.ts` map thrown codes to tRPC errors:
 
-| Code        | Meaning                                   |
-|-------------|-------------------------------------------|
+| Code           | Meaning                                          |
+| -------------- | ------------------------------------------------ |
 | `UNAUTHORIZED` | Missing/invalid session ("Please login (10001)") |
-| `FORBIDDEN`    | Insufficient role ("…permission (10002)")  |
-| `NOT_FOUND`    | Resource does not exist                    |
-| `BAD_REQUEST`  | Validation failure                         |
+| `FORBIDDEN`    | Insufficient role ("…permission (10002)")        |
+| `NOT_FOUND`    | Resource does not exist                          |
+| `BAD_REQUEST`  | Validation failure                               |
 
 ## Client Usage Example
 
@@ -172,6 +194,6 @@ create.mutate({ content: "Submit report tomorrow at 3pm" });
 
 **Related:** [Architecture](./ARCHITECTURE.md) · [Database](./DATABASE.md) · [Enhancements](./ENHANCEMENTS.md)
 
-*© 2026 SmartNote Scheduler contributors · PolyForm Noncommercial License 1.0.0*
+_© 2026 SmartNote Scheduler contributors · PolyForm Noncommercial License 1.0.0_
 
 </div>

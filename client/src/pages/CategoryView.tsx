@@ -20,7 +20,11 @@ export default function CategoryView() {
   const [sortBy, setSortBy] = useState<"date" | "priority" | "category">("date");
 
   // Queries
-  const { data: notes = [], isLoading, refetch } = trpc.notes.listByCategory.useQuery(
+  const {
+    data: notes = [],
+    isLoading,
+    refetch,
+  } = trpc.notes.listByCategory.useQuery(
     { category: category || "Tasks" },
     { enabled: !!category }
   );
@@ -42,7 +46,10 @@ export default function CategoryView() {
         return new Date(dateB).getTime() - new Date(dateA).getTime();
       } else if (sortBy === "priority") {
         const priorityOrder = { High: 0, Medium: 1, Low: 2 };
-        return priorityOrder[a.priority as keyof typeof priorityOrder] - priorityOrder[b.priority as keyof typeof priorityOrder];
+        return (
+          priorityOrder[a.priority as keyof typeof priorityOrder] -
+          priorityOrder[b.priority as keyof typeof priorityOrder]
+        );
       } else {
         // category
         return a.category.localeCompare(b.category);
@@ -120,7 +127,9 @@ export default function CategoryView() {
         {/* Header */}
         <div className="border-b-2 border-white p-8">
           <div className="flex items-center gap-4 mb-4">
-            <div className={`${info.color} w-12 h-12 flex items-center justify-center text-white font-bold text-2xl`}>
+            <div
+              className={`${info.color} w-12 h-12 flex items-center justify-center text-white font-bold text-2xl`}
+            >
               {info.icon}
             </div>
             <div>

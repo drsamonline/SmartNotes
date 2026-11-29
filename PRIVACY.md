@@ -15,13 +15,13 @@ If you are running this software yourself, **you are the operator**, and the obl
 
 ## What is collected
 
-| What | Why |
-| --- | --- |
+| What                                                                                           | Why                                              |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------ |
 | Account identity — name, email, login method, and the identifier your sign-in provider returns | To give you an account and keep your notes yours |
-| The notes you write | That is the product |
-| Reminders — what, when, and whether it fired | To remind you |
-| A notification log — which reminder was sent, when, and to what address | To diagnose a missed or duplicate reminder |
-| Notes you submit to the classifier | To decide the priority, date and label |
+| The notes you write                                                                            | That is the product                              |
+| Reminders — what, when, and whether it fired                                                   | To remind you                                    |
+| A notification log — which reminder was sent, when, and to what address                        | To diagnose a missed or duplicate reminder       |
+| Notes you submit to the classifier                                                             | To decide the priority, date and label           |
 
 Two features send more, and only when you use them:
 

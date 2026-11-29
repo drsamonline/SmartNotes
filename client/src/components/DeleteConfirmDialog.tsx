@@ -29,12 +29,8 @@ export function DeleteConfirmDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className="bg-black border-2 border-white">
         <AlertDialogHeader>
-          <AlertDialogTitle className="text-white text-2xl font-bold">
-            {title}
-          </AlertDialogTitle>
-          <AlertDialogDescription className="text-gray-400">
-            {description}
-          </AlertDialogDescription>
+          <AlertDialogTitle className="text-white text-2xl font-bold">{title}</AlertDialogTitle>
+          <AlertDialogDescription className="text-gray-400">{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <div className="flex gap-4 justify-end">
           <AlertDialogCancel className="border-2 border-white text-white hover:bg-gray-900 font-bold">

@@ -11,7 +11,11 @@ interface BrutalistDashboardProps {
   categoryCounts?: Record<string, number>;
 }
 
-export function BrutalistDashboard({ children, currentCategory, categoryCounts = {} }: BrutalistDashboardProps) {
+export function BrutalistDashboard({
+  children,
+  currentCategory,
+  categoryCounts = {},
+}: BrutalistDashboardProps) {
   const { user, logout } = useAuth();
   const [location, navigate] = useLocation();
   const [showShortcuts, setShowShortcuts] = useState(false);
@@ -28,7 +32,8 @@ export function BrutalistDashboard({ children, currentCategory, categoryCounts =
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
-      const isTyping = target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
+      const isTyping =
+        target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
       if (event.key === "?" && !isTyping) {
         event.preventDefault();
         setShowShortcuts((current) => !current);
@@ -84,7 +89,9 @@ export function BrutalistDashboard({ children, currentCategory, categoryCounts =
           </div>
           <h1 className="hidden md:block text-4xl font-bold mb-2 tracking-tight">SMARTNOTE</h1>
           <div className="hidden md:block h-1 bg-red-600 w-full mb-4"></div>
-          <p className="hidden md:block text-sm font-bold tracking-[0.35em] text-gray-300">SCHEDULER / 01</p>
+          <p className="hidden md:block text-sm font-bold tracking-[0.35em] text-gray-300">
+            SCHEDULER / 01
+          </p>
         </div>
 
         {/* Navigation */}
@@ -93,12 +100,12 @@ export function BrutalistDashboard({ children, currentCategory, categoryCounts =
             onClick={() => navigate("/")}
             aria-label="All notes"
             className={`focus-brutal w-full px-2 md:px-4 py-3 font-bold text-lg transition-all duration-200 flex items-center justify-center md:justify-start ${
-              !currentCategory
-                ? "bg-red-600 text-white"
-                : "hover:bg-gray-900 text-white"
+              !currentCategory ? "bg-red-600 text-white" : "hover:bg-gray-900 text-white"
             }`}
           >
-            <span className="md:hidden text-2xl" aria-hidden="true">☷</span>
+            <span className="md:hidden text-2xl" aria-hidden="true">
+              ☷
+            </span>
             <span className="hidden md:inline">ALL NOTES</span>
           </button>
 
@@ -107,7 +114,9 @@ export function BrutalistDashboard({ children, currentCategory, categoryCounts =
             aria-label="Search"
             className="focus-brutal w-full px-2 md:px-4 py-3 font-bold text-lg transition-all duration-200 flex items-center justify-center md:justify-start hover:bg-gray-900 text-white"
           >
-            <span className="md:hidden text-2xl" aria-hidden="true">⌕</span>
+            <span className="md:hidden text-2xl" aria-hidden="true">
+              ⌕
+            </span>
             <span className="hidden md:inline">SEARCH</span>
           </button>
 
@@ -115,10 +124,14 @@ export function BrutalistDashboard({ children, currentCategory, categoryCounts =
             onClick={() => navigate("/notifications")}
             aria-label="Notification history"
             className={`focus-brutal w-full px-2 md:px-4 py-3 font-bold text-lg transition-all duration-200 flex items-center justify-center md:justify-start ${
-              location === "/notifications" ? "bg-red-600 text-white" : "hover:bg-gray-900 text-white"
+              location === "/notifications"
+                ? "bg-red-600 text-white"
+                : "hover:bg-gray-900 text-white"
             }`}
           >
-            <span className="md:hidden text-2xl" aria-hidden="true">◷</span>
+            <span className="md:hidden text-2xl" aria-hidden="true">
+              ◷
+            </span>
             <span className="hidden md:inline">ALERTS</span>
           </button>
 
@@ -135,7 +148,7 @@ export function BrutalistDashboard({ children, currentCategory, categoryCounts =
             <button
               key={cat.name}
               onClick={() => navigate(`/category/${cat.name}`)}
-            aria-label={cat.name}
+              aria-label={cat.name}
               className={`focus-brutal w-full px-2 md:px-4 py-3 font-bold text-lg transition-all duration-200 flex items-center justify-center md:justify-between gap-3 ${
                 currentCategory === cat.name
                   ? "bg-red-600 text-white"
@@ -143,7 +156,9 @@ export function BrutalistDashboard({ children, currentCategory, categoryCounts =
               }`}
             >
               <div className="flex items-center gap-3">
-                  <span className={`${cat.color} w-8 h-8 flex items-center justify-center text-white font-bold shadow-[3px_3px_0_rgba(255,255,255,0.35)]`}>
+                <span
+                  className={`${cat.color} w-8 h-8 flex items-center justify-center text-white font-bold shadow-[3px_3px_0_rgba(255,255,255,0.35)]`}
+                >
                   {cat.icon}
                 </span>
                 <span className="hidden md:inline">{cat.name.toUpperCase()}</span>
@@ -181,21 +196,47 @@ export function BrutalistDashboard({ children, currentCategory, categoryCounts =
       </div>
 
       {/* Main Content */}
-      <div className="min-w-0 flex-1 overflow-auto">
-        {children}
-      </div>
+      <div className="min-w-0 flex-1 overflow-auto">{children}</div>
 
       {showShortcuts && (
-        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+        <div
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Keyboard shortcuts"
+        >
           <div className="w-full max-w-lg border-2 border-white bg-black p-6 md:p-8 shadow-[8px_8px_0_#dc2626]">
             <div className="flex items-center justify-between mb-6">
-              <div><p className="text-red-500 text-xs font-bold tracking-[0.3em]">COMMANDS / 03</p><h2 className="text-3xl font-bold">SHORTCUTS</h2></div>
+              <div>
+                <p className="text-red-500 text-xs font-bold tracking-[0.3em]">COMMANDS / 03</p>
+                <h2 className="text-3xl font-bold">SHORTCUTS</h2>
+              </div>
               <Keyboard className="text-red-600" />
             </div>
             <div className="space-y-3 text-sm">
-              {[ ["N", "Focus new note"], ["⌘ / CTRL + ENTER", "Create note"], ["?", "Toggle this panel"], ["G H", "All notes"], ["G S", "Settings"], ["G F", "Search"] ].map(([key, label]) => <div key={key} className="flex items-center justify-between border-b border-white/20 pb-2"><span className="text-gray-400">{label}</span><kbd className="bg-white text-black px-2 py-1 font-bold">{key}</kbd></div>)}
+              {[
+                ["N", "Focus new note"],
+                ["⌘ / CTRL + ENTER", "Create note"],
+                ["?", "Toggle this panel"],
+                ["G H", "All notes"],
+                ["G S", "Settings"],
+                ["G F", "Search"],
+              ].map(([key, label]) => (
+                <div
+                  key={key}
+                  className="flex items-center justify-between border-b border-white/20 pb-2"
+                >
+                  <span className="text-gray-400">{label}</span>
+                  <kbd className="bg-white text-black px-2 py-1 font-bold">{key}</kbd>
+                </div>
+              ))}
             </div>
-            <button onClick={() => setShowShortcuts(false)} className="focus-brutal mt-8 border-2 border-white px-5 py-2 font-bold hover:bg-white hover:text-black">CLOSE</button>
+            <button
+              onClick={() => setShowShortcuts(false)}
+              className="focus-brutal mt-8 border-2 border-white px-5 py-2 font-bold hover:bg-white hover:text-black"
+            >
+              CLOSE
+            </button>
           </div>
         </div>
       )}

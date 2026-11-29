@@ -2,7 +2,7 @@
 
 # 🤝 Contributing to SmartNote Scheduler
 
-*Set up, build, break, fix — we welcome careful pull requests.*
+_Set up, build, break, fix — we welcome careful pull requests._
 
 [Setup](#getting-set-up) · [Workflow](#workflow) · [Conventions](#conventions) · [Roadmap](./docs/IMPLEMENTATION_PLAN.md)
 
@@ -59,6 +59,7 @@ Be respectful, inclusive, and constructive. Assume good intent, critique code
 ## Project Conventions
 
 ### Architecture
+
 - **API layer:** All data operations go through tRPC routers registered in
   `server/routers.ts`. Add procedures to `server/notes.router.ts` (or a new
   router) rather than creating ad-hoc REST endpoints. Reserve REST for
@@ -75,6 +76,7 @@ Be respectful, inclusive, and constructive. Assume good intent, critique code
   (`React.lazy`) as in `client/src/App.tsx` to preserve code splitting.
 
 ### UI / Design System
+
 - Follow the brutalist aesthetic: black backgrounds, oversized condensed white
   typography, red (#dc2626-family) divider lines and accents.
 - Use the shadcn/ui primitives in `client/src/components/ui/` before adding new
@@ -83,6 +85,7 @@ Be respectful, inclusive, and constructive. Assume good intent, critique code
   sidebar/mobile nav.
 
 ### Testing
+
 - New backend behavior requires a Vitest test colocated in `server/*.test.ts`.
 - Tests must not require live external services — mock the LLM, notification,
   and email-webhook boundaries.
@@ -90,6 +93,7 @@ Be respectful, inclusive, and constructive. Assume good intent, critique code
   `skipped` logs), timezone/date-parsing corner cases.
 
 ### TypeScript & Style
+
 - Strict mode is enabled; avoid `any` and non-null assertions where possible.
 - Prettier is the source of truth for formatting (`pnpm format`).
 - Use camelCase fields in schema definitions to match DB columns and types.
@@ -121,6 +125,6 @@ project's [PolyForm Noncommercial License 1.0.0](./LICENSE).
 
 **Related:** [Architecture](./docs/ARCHITECTURE.md) · [Enhancement Backlog](./docs/ENHANCEMENTS.md) · [Implementation Plan](./docs/IMPLEMENTATION_PLAN.md)
 
-*© 2026 SmartNote Scheduler contributors · PolyForm Noncommercial License 1.0.0*
+_© 2026 SmartNote Scheduler contributors · PolyForm Noncommercial License 1.0.0_
 
 </div>

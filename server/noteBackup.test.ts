@@ -130,7 +130,10 @@ describe("backup import", () => {
   });
 
   it("caps the batch at the server's limit and says how many were left out", () => {
-    const many = Array.from({ length: BACKUP_MAX_NOTES + 137 }, (_, i) => ({ ...good, title: `note ${i}` }));
+    const many = Array.from({ length: BACKUP_MAX_NOTES + 137 }, (_, i) => ({
+      ...good,
+      title: `note ${i}`,
+    }));
     const { notes, truncated } = parseBackupNotes(many);
     expect(notes).toHaveLength(BACKUP_MAX_NOTES);
     expect(truncated).toBe(137);
@@ -158,15 +161,21 @@ describe("backup import", () => {
 
   it("ignores inherited keys, so a crafted file cannot pollute a note", () => {
     const crafted = JSON.parse(
-      `[{"title":"t","content":"c","category":"Tasks","priority":"Low","__proto__":{"polluted":"yes"}}]`,
+      `[{"title":"t","content":"c","category":"Tasks","priority":"Low","__proto__":{"polluted":"yes"}}]`
     );
     const { notes } = parseBackupNotes(crafted);
     expect(notes).toHaveLength(1);
     expect(Object.getPrototypeOf(notes[0])).toBe(Object.prototype);
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
-    expect(Object.keys(notes[0]).sort()).toEqual(
-      ["category", "content", "dueDate", "isCompleted", "priority", "scheduledDate", "title"],
-    );
+    expect(Object.keys(notes[0]).sort()).toEqual([
+      "category",
+      "content",
+      "dueDate",
+      "isCompleted",
+      "priority",
+      "scheduledDate",
+      "title",
+    ]);
   });
 
   it("treats anything that is not an array as an empty backup", () => {

@@ -25,12 +25,7 @@ const priorityColors: Record<string, string> = {
   Low: "bg-gray-500",
 };
 
-export function NoteCard({
-  note,
-  onEdit,
-  onDelete,
-  onToggleComplete,
-}: NoteCardProps) {
+export function NoteCard({ note, onEdit, onDelete, onToggleComplete }: NoteCardProps) {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -44,10 +39,7 @@ export function NoteCard({
     }
   };
 
-  const isOverdue =
-    note.dueDate &&
-    new Date(note.dueDate) < new Date() &&
-    !note.isCompleted;
+  const isOverdue = note.dueDate && new Date(note.dueDate) < new Date() && !note.isCompleted;
 
   const formatDate = (date: Date | string | null) => {
     if (!date) return "";
@@ -86,10 +78,14 @@ export function NoteCard({
               </h3>
             </div>
             <div className="flex gap-2 flex-wrap">
-              <span className={`${categoryColors[note.category as keyof typeof categoryColors]} text-white px-3 py-1 text-xs font-bold`}>
+              <span
+                className={`${categoryColors[note.category as keyof typeof categoryColors]} text-white px-3 py-1 text-xs font-bold`}
+              >
                 {note.category}
               </span>
-              <span className={`${priorityColors[note.priority as keyof typeof priorityColors]} text-white px-3 py-1 text-xs font-bold`}>
+              <span
+                className={`${priorityColors[note.priority as keyof typeof priorityColors]} text-white px-3 py-1 text-xs font-bold`}
+              >
                 {note.priority}
               </span>
             </div>

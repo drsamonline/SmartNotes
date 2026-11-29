@@ -2,7 +2,6 @@
 
 # 🗒️ SmartNote Scheduler
 
-
 ![Screenshot](docs/shot.png)
 **AI-powered notes · reminders · scheduling — write in plain English and it files itself.**
 
@@ -33,12 +32,12 @@ dates/times ("tomorrow at 3pm") so nothing slips through the cracks.
 
 ## Features
 
-- 🤖 **AI note analysis** — automatic categorization into *Tasks, Deadlines,
-  Schedule, Thoughts, Learning*, priority detection (Low/Medium/High), title
+- 🤖 **AI note analysis** — automatic categorization into _Tasks, Deadlines,
+  Schedule, Thoughts, Learning_, priority detection (Low/Medium/High), title
   generation, and natural-language date/time extraction.
 - ⏰ **Reminder scheduling** — reminders fire 1 hour before a deadline or
   scheduled time via a durable heartbeat endpoint (`POST
-  /api/scheduled/process-reminders`). They follow the note: moving a date moves
+/api/scheduled/process-reminders`). They follow the note: moving a date moves
   its reminder, an event inside the last hour is reminded at once, completing a
   note cancels its reminder, and reopening it re-arms it.
 - 🔔 **Multi-channel notifications** — push notifications (Manus owner
@@ -55,16 +54,16 @@ dates/times ("tomorrow at 3pm") so nothing slips through the cracks.
 
 ## Tech Stack
 
-| Layer     | Technology                                             |
-|-----------|--------------------------------------------------------|
-| Frontend  | React 19, Vite 7, Wouter, TanStack Query, tRPC client   |
-| UI        | Tailwind CSS 4, Radix UI (shadcn/ui), Framer Motion, Lucide icons |
-| Backend   | Node.js, Express, tRPC 11                                |
-| Database  | MySQL via Drizzle ORM + drizzle-kit migrations           |
-| Auth      | Manus OAuth (session cookie `app_session_id`, JWT via `jose`) |
-| AI        | LLM invoked through the platform forge API               |
-| Testing   | Vitest                                                 |
-| Packages  | pnpm (workspace uses patched `wouter` via `patches/`)    |
+| Layer    | Technology                                                        |
+| -------- | ----------------------------------------------------------------- |
+| Frontend | React 19, Vite 7, Wouter, TanStack Query, tRPC client             |
+| UI       | Tailwind CSS 4, Radix UI (shadcn/ui), Framer Motion, Lucide icons |
+| Backend  | Node.js, Express, tRPC 11                                         |
+| Database | MySQL via Drizzle ORM + drizzle-kit migrations                    |
+| Auth     | Manus OAuth (session cookie `app_session_id`, JWT via `jose`)     |
+| AI       | LLM invoked through the platform forge API                        |
+| Testing  | Vitest                                                            |
+| Packages | pnpm (workspace uses patched `wouter` via `patches/`)             |
 
 ## Project Structure
 
@@ -106,17 +105,17 @@ pnpm install
 
 Copy your values into a `.env` file in the project root:
 
-| Variable                | Required | Description                                        |
-|-------------------------|----------|----------------------------------------------------|
-| `DATABASE_URL`          | ✅       | MySQL connection string                            |
-| `JWT_SECRET`            | ✅       | Secret used to sign session cookies                |
-| `OAUTH_SERVER_URL`      | ✅       | Manus OAuth server base URL                        |
-| `VITE_APP_ID`           | ✅       | Application identifier                             |
-| `OWNER_OPEN_ID`         |          | Open ID of the app owner (target of push notices)  |
-| `BUILT_IN_FORGE_API_URL`|          | Platform LLM/forge API endpoint                    |
-| `BUILT_IN_FORGE_API_KEY`|          | Forge API key                                      |
-| `EMAIL_WEBHOOK_URL`     |          | Webhook endpoint for outbound email delivery       |
-| `EMAIL_WEBHOOK_API_KEY` |          | Optional bearer key for the email webhook          |
+| Variable                 | Required | Description                                       |
+| ------------------------ | -------- | ------------------------------------------------- |
+| `DATABASE_URL`           | ✅       | MySQL connection string                           |
+| `JWT_SECRET`             | ✅       | Secret used to sign session cookies               |
+| `OAUTH_SERVER_URL`       | ✅       | Manus OAuth server base URL                       |
+| `VITE_APP_ID`            | ✅       | Application identifier                            |
+| `OWNER_OPEN_ID`          |          | Open ID of the app owner (target of push notices) |
+| `BUILT_IN_FORGE_API_URL` |          | Platform LLM/forge API endpoint                   |
+| `BUILT_IN_FORGE_API_KEY` |          | Forge API key                                     |
+| `EMAIL_WEBHOOK_URL`      |          | Webhook endpoint for outbound email delivery      |
+| `EMAIL_WEBHOOK_API_KEY`  |          | Optional bearer key for the email webhook         |
 
 Email delivery is optional: if `EMAIL_WEBHOOK_URL` is not configured, email
 deliveries are recorded as **skipped** in the notification history rather than
@@ -212,19 +211,19 @@ export/import round-trips, templates, preferences, and reminder delivery
 
 ## 📚 Documentation Set
 
-| Document | Purpose |
-|---|---|
-| [README.md](./README.md) | This file — overview, setup, usage |
-| [LICENSE](./LICENSE) | PolyForm Noncommercial license |
-| [CHANGELOG.md](./CHANGELOG.md) | Release history |
-| [CONTRIBUTING.md](./CONTRIBUTING.md) | Development workflow & guidelines |
-| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | System design deep dive |
-| [docs/API.md](./docs/API.md) | tRPC + REST API reference |
-| [docs/DATABASE.md](./docs/DATABASE.md) | Schema & migrations |
-| ⭐ [docs/ENHANCEMENTS.md](./docs/ENHANCEMENTS.md) | **50 non-bloat enhancements backlog** |
-| ⭐ [docs/PORTABLE_APPS.md](./docs/PORTABLE_APPS.md) | **Windows `.exe` + Linux portable app design (RFC)** |
+| Document                                                        | Purpose                                                   |
+| --------------------------------------------------------------- | --------------------------------------------------------- |
+| [README.md](./README.md)                                        | This file — overview, setup, usage                        |
+| [LICENSE](./LICENSE)                                            | PolyForm Noncommercial license                            |
+| [CHANGELOG.md](./CHANGELOG.md)                                  | Release history                                           |
+| [CONTRIBUTING.md](./CONTRIBUTING.md)                            | Development workflow & guidelines                         |
+| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)                  | System design deep dive                                   |
+| [docs/API.md](./docs/API.md)                                    | tRPC + REST API reference                                 |
+| [docs/DATABASE.md](./docs/DATABASE.md)                          | Schema & migrations                                       |
+| ⭐ [docs/ENHANCEMENTS.md](./docs/ENHANCEMENTS.md)               | **50 non-bloat enhancements backlog**                     |
+| ⭐ [docs/PORTABLE_APPS.md](./docs/PORTABLE_APPS.md)             | **Windows `.exe` + Linux portable app design (RFC)**      |
 | ⭐ [docs/IMPLEMENTATION_PLAN.md](./docs/IMPLEMENTATION_PLAN.md) | **Staged delivery plan (Stages 0–5) with go/no-go gates** |
-| [todo.md](./todo.md) | Project task tracker |
+| [todo.md](./todo.md)                                            | Project task tracker                                      |
 
 ## 📄 License
 
@@ -239,14 +238,15 @@ Made with 🖤 and a brutalist streak · **© 2026 SmartNote Scheduler contribut
 </div>
 
 <!-- support:sweep -->
+
 ## Support
 
-| | |
-|---|---|
-| UPI (India) | `drsohilboi@ybl` — payee Dr Sohil Momin, open amount, or scan [the QR](docs/assets/upi-qr.svg) |
-| GitHub Sponsors | [github.com/sponsors/drsamonline](https://github.com/sponsors/drsamonline) |
-| Ko-fi | [ko-fi.com/matneo](https://ko-fi.com/matneo) |
-| PayPal | [paypal.me/drsohilmomin](https://paypal.me/drsohilmomin?locale.x=en_GB&country.x=IN) |
-| My books | [Amazon author store](https://www.amazon.com/stores/author/B08ZT331LY/allbooks?ccs_id=aed72b9f-71d9-41dc-adee-e9368a317acc) |
-| More apps | [drsamonline.github.io](https://drsamonline.github.io/) |
-| Email | [sohilmomin2000@gmail.com](mailto:sohilmomin2000@gmail.com) |
+|                 |                                                                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| UPI (India)     | `drsohilboi@ybl` — payee Dr Sohil Momin, open amount, or scan [the QR](docs/assets/upi-qr.svg)                              |
+| GitHub Sponsors | [github.com/sponsors/drsamonline](https://github.com/sponsors/drsamonline)                                                  |
+| Ko-fi           | [ko-fi.com/matneo](https://ko-fi.com/matneo)                                                                                |
+| PayPal          | [paypal.me/drsohilmomin](https://paypal.me/drsohilmomin?locale.x=en_GB&country.x=IN)                                        |
+| My books        | [Amazon author store](https://www.amazon.com/stores/author/B08ZT331LY/allbooks?ccs_id=aed72b9f-71d9-41dc-adee-e9368a317acc) |
+| More apps       | [drsamonline.github.io](https://drsamonline.github.io/)                                                                     |
+| Email           | [sohilmomin2000@gmail.com](mailto:sohilmomin2000@gmail.com)                                                                 |

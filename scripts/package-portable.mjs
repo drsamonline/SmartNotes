@@ -1,5 +1,5 @@
 #!/usr/bin/env node
- 
+
 /**
  * Portable zip packaging script (Stage 1 — Enhancements #13 / #15 / #16).
  *
@@ -248,10 +248,15 @@ async function ensureRuntime() {
     try {
       execFileSync("unzip", ["-q", archive, "-d", tmp], { stdio: "inherit" });
     } catch {
-      execFileSync("powershell", [
-        "-NoProfile", "-Command",
-        `Expand-Archive -LiteralPath '${archive}' -DestinationPath '${tmp}'`,
-      ], { stdio: "inherit" });
+      execFileSync(
+        "powershell",
+        [
+          "-NoProfile",
+          "-Command",
+          `Expand-Archive -LiteralPath '${archive}' -DestinationPath '${tmp}'`,
+        ],
+        { stdio: "inherit" }
+      );
     }
   } else {
     execFileSync("tar", ["-xJf", archive, "-C", tmp], { stdio: "inherit" });
@@ -268,7 +273,10 @@ function buildApp() {
     execFileSync("pnpm", ["build"], { cwd: ROOT, stdio: "inherit" });
   }
   const distDir = path.join(ROOT, "dist");
-  if (!exists(path.join(distDir, "index.js")) || !exists(path.join(distDir, "public", "index.html"))) {
+  if (
+    !exists(path.join(distDir, "index.js")) ||
+    !exists(path.join(distDir, "public", "index.html"))
+  ) {
     throw new Error("dist/ incomplete — run `pnpm build` first (or drop --skip-build)");
   }
 
@@ -302,7 +310,9 @@ function buildApp() {
       installed = true;
       break;
     } catch (e) {
-      console.warn(`\`${cmd[0]} install\` failed, trying next fallback… (${String(e).slice(0, 160)})`);
+      console.warn(
+        `\`${cmd[0]} install\` failed, trying next fallback… (${String(e).slice(0, 160)})`
+      );
     }
   }
   if (!installed) throw new Error("Could not install production dependencies into staging dir");
@@ -318,7 +328,7 @@ function buildApp() {
     } catch {
       console.warn(
         "better-sqlite3 prebuilt did not load locally — run `npm rebuild better-sqlite3` inside\n" +
-          `${nmStage} before copying, or let the target machine fetch it on first launch (see docs/PORTABLE_APPS.md §Risks)`,
+          `${nmStage} before copying, or let the target machine fetch it on first launch (see docs/PORTABLE_APPS.md §Risks)`
       );
     }
   }
@@ -330,7 +340,7 @@ function buildApp() {
   // dist/index.js, and production deps only (accurate record of what's bundled).
   fs.writeFileSync(
     path.join(stageDir, "app", "package.json"),
-    JSON.stringify({ ...prodPkg, description: `${APP_NAME} Scheduler — portable build` }, null, 2),
+    JSON.stringify({ ...prodPkg, description: `${APP_NAME} Scheduler — portable build` }, null, 2)
   );
 }
 
@@ -371,8 +381,8 @@ SECURITY NOTE
     const bat = [
       "@echo off",
       "rem SmartNote Scheduler portable launcher (Windows)",
-      "cd /d \"%~dp0\"",
-      "if not exist \"Data\\.env\" (",
+      'cd /d "%~dp0"',
+      'if not exist "Data\\.env" (',
       "  echo First run - starting setup wizard...",
       "  runtime\\node.exe app\\dist\\index.js --setup",
       ")",
@@ -387,7 +397,7 @@ SECURITY NOTE
       'cd "$(dirname "$0")"',
       'if [ ! -f "Data/.env" ]; then',
       '  echo "First run - starting setup wizard..."',
-      '  runtime/bin/node app/dist/index.js --setup',
+      "  runtime/bin/node app/dist/index.js --setup",
       "fi",
       'exec runtime/bin/node app/dist/index.js --open "$@"',
       "",

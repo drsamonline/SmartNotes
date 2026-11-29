@@ -11,11 +11,7 @@
  * have), and a note whose event was less than an hour away was given no
  * reminder at all, because the computed time was already in the past.
  */
-import {
-  createReminder,
-  deleteRemindersForNote,
-  getRemindersForNote,
-} from "./db/index";
+import { createReminder, deleteRemindersForNote, getRemindersForNote } from "./db/index";
 
 /** How long before the event the reminder fires. */
 export const REMINDER_LEAD_MS = 60 * 60 * 1000;

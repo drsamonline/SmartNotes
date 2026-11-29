@@ -39,8 +39,7 @@ export function startLocalScheduler(opts: SchedulerOptions = {}): number | null 
     return null;
   }
 
-  const intervalMs =
-    opts.intervalMs ?? Number.parseInt(process.env.SMARTNOTE_TICK_MS ?? "", 10);
+  const intervalMs = opts.intervalMs ?? Number.parseInt(process.env.SMARTNOTE_TICK_MS ?? "", 10);
   const tick = Number.isFinite(intervalMs) && intervalMs > 0 ? intervalMs : DEFAULT_TICK_MS;
 
   // Lazy import avoids a module cycle at load time (notifications → db → …).

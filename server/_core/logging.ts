@@ -62,7 +62,7 @@ function emit(level: LogLevel, scope: string, msg: string, fields?: LogFields, e
     if (fields) Object.assign(payload, fields);
     if (err) Object.assign(payload, serializeError(err));
     (level === "error" ? console.error : level === "warn" ? console.warn : console.log)(
-      JSON.stringify(payload),
+      JSON.stringify(payload)
     );
     return;
   }
@@ -98,7 +98,7 @@ export function createLogger(scope: string): Logger {
 export function requestLoggingMiddleware(
   req: { headers: Record<string, unknown>; method: string; url: string },
   _res: { on: (ev: string, cb: () => void) => void; statusCode?: number },
-  next: () => void,
+  next: () => void
 ) {
   const incoming = req.headers["x-correlation-id"] ?? req.headers["request-uid"];
   const cid = typeof incoming === "string" && incoming.length <= 64 ? incoming : newCorrelationId();

@@ -42,7 +42,11 @@ function buildEndpoint(rpc: string): string {
   return new URL(`${SERVICE}/${rpc}`, baseUrl).toString();
 }
 
-async function callForge<T>(rpc: string, body: Record<string, unknown>, userSession: string): Promise<T> {
+async function callForge<T>(
+  rpc: string,
+  body: Record<string, unknown>,
+  userSession: string
+): Promise<T> {
   const response = await fetch(buildEndpoint(rpc), {
     method: "POST",
     headers: {
@@ -57,13 +61,22 @@ async function callForge<T>(rpc: string, body: Record<string, unknown>, userSess
 
   if (!response.ok) {
     const detail = await response.text().catch(() => "");
-    const code = response.status === 401 ? "UNAUTHORIZED"
-      : response.status === 403 ? "FORBIDDEN"
-      : response.status === 404 ? "NOT_FOUND"
-      : response.status === 429 ? "TOO_MANY_REQUESTS"
-      : response.status === 400 || response.status === 422 ? "BAD_REQUEST"
-      : "INTERNAL_SERVER_ERROR";
-    throw new TRPCError({ code, message: `Heartbeat ${rpc} failed (${response.status})${detail ? `: ${detail}` : ""}` });
+    const code =
+      response.status === 401
+        ? "UNAUTHORIZED"
+        : response.status === 403
+          ? "FORBIDDEN"
+          : response.status === 404
+            ? "NOT_FOUND"
+            : response.status === 429
+              ? "TOO_MANY_REQUESTS"
+              : response.status === 400 || response.status === 422
+                ? "BAD_REQUEST"
+                : "INTERNAL_SERVER_ERROR";
+    throw new TRPCError({
+      code,
+      message: `Heartbeat ${rpc} failed (${response.status})${detail ? `: ${detail}` : ""}`,
+    });
   }
 
   return (await response.json()) as T;
@@ -71,18 +84,25 @@ async function callForge<T>(rpc: string, body: Record<string, unknown>, userSess
 
 export function validateHeartbeatPath(path: string): void {
   if (!path.startsWith("/api/scheduled/")) {
-    throw new TRPCError({ code: "BAD_REQUEST", message: "Heartbeat path must start with /api/scheduled/." });
+    throw new TRPCError({
+      code: "BAD_REQUEST",
+      message: "Heartbeat path must start with /api/scheduled/.",
+    });
   }
 }
 
 export async function createHeartbeatJob(job: HeartbeatJob, userSession = "") {
   validateHeartbeatPath(job.path);
-  return callForge<{ taskUid: string; nextExecutionAt?: string | null }>("CreateHeartbeatJob", {
-    name: job.name,
-    cronExpression: job.cron,
-    callbackPath: job.path,
-    callbackMethod: job.method ?? "POST",
-    callbackPayload: JSON.stringify(job.payload ?? {}),
-    description: job.description ?? "",
-  }, userSession);
+  return callForge<{ taskUid: string; nextExecutionAt?: string | null }>(
+    "CreateHeartbeatJob",
+    {
+      name: job.name,
+      cronExpression: job.cron,
+      callbackPath: job.path,
+      callbackMethod: job.method ?? "POST",
+      callbackPayload: JSON.stringify(job.payload ?? {}),
+      description: job.description ?? "",
+    },
+    userSession
+  );
 }

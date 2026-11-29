@@ -58,11 +58,11 @@ Return ONLY valid JSON with no markdown formatting:
 
     const responseContent = response.choices[0]?.message?.content;
     const responseText = typeof responseContent === "string" ? responseContent : "{}";
-    
+
     // Extract JSON from response (in case there's extra text)
     const jsonMatch = responseText.match(/{[^{}]*}/);
     const jsonStr = jsonMatch ? jsonMatch[0] : responseText;
-    
+
     const parsed = JSON.parse(jsonStr);
 
     return {
@@ -160,7 +160,10 @@ function getNextDayOfWeek(dayName: string): Date {
 /**
  * Combine extracted date and time into a single datetime
  */
-export function combineDateAndTime(date: Date | undefined, time: string | undefined): Date | undefined {
+export function combineDateAndTime(
+  date: Date | undefined,
+  time: string | undefined
+): Date | undefined {
   if (!date) return undefined;
 
   const result = new Date(date);

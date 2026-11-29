@@ -79,7 +79,12 @@ function candidate(raw: Record<string, unknown>): { note: unknown; reason?: stri
   if (!category) return { note: null, reason: "unknown category" };
 
   const priority = canonical(raw.priority, NOTE_PRIORITIES);
-  if (!priority && raw.priority !== undefined && raw.priority !== null && String(raw.priority).trim() !== "") {
+  if (
+    !priority &&
+    raw.priority !== undefined &&
+    raw.priority !== null &&
+    String(raw.priority).trim() !== ""
+  ) {
     return { note: null, reason: "unknown priority" };
   }
 
