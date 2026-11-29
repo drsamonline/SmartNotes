@@ -67,7 +67,7 @@ function openInBrowser(url: string): void {
 }
 
 function isPortAvailable(port: number): Promise<boolean> {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     const server = net.createServer();
     server.listen(port, () => {
       server.close(() => resolve(true));
@@ -180,9 +180,8 @@ async function startServer() {
       startLocalScheduler();
       const NIGHTLY_MS = 24 * 60 * 60 * 1000;
       setInterval(
-        () =>
-          writeSnapshot().catch((e) => log.warn("Nightly snapshot failed", e)),
-        NIGHTLY_MS,
+        () => writeSnapshot().catch((e) => log.warn("Nightly snapshot failed", e)),
+        NIGHTLY_MS
       ).unref();
     }
   });

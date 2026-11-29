@@ -9,7 +9,6 @@
   to `main`, on every pull request and on dispatch, in about 36 seconds.
 
   Two things the workflow itself found, both of which had been invisible:
-
   1. **A clean machine could not install this repository at all.** `npm ci` fails
      `ERESOLVE`: the lockfile (v3) holds a peer conflict no strict install can resolve —
      `@builder.io/vite-plugin-jsx-loc@0.1.1` declares `vite: ^4 || ^5` while the project
@@ -64,7 +63,7 @@
 
 **SmartNote Scheduler** — release history
 
-*Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/)*
+_Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/)_
 
 </div>
 
@@ -72,16 +71,16 @@
 
 ## 📖 Versions
 
-| Version | Date | Highlights |
-|---|---|---|
-| [1.1.0-unreleased](#-unreleased--planned) | — | Portable apps & enhancement roadmap (see [docs](./docs/IMPLEMENTATION_PLAN.md)) |
-| [1.0.0](#-100--2026-10-07) | 2026-10-07 | First stable release |
+| Version                                   | Date       | Highlights                                                                      |
+| ----------------------------------------- | ---------- | ------------------------------------------------------------------------------- |
+| [1.1.0-unreleased](#-unreleased--planned) | —          | Portable apps & enhancement roadmap (see [docs](./docs/IMPLEMENTATION_PLAN.md)) |
+| [1.0.0](#-100--2026-10-07)                | 2026-10-07 | First stable release                                                            |
 
 ---
 
 ## 💡 Unreleased / Planned
 
-### Added *(planned — approved scope pending)*
+### Added _(planned — approved scope pending)_
 
 - **Portable app deliverables**: Windows `.exe` and Linux portable/AppImage builds
   ([design RFC](./docs/PORTABLE_APPS.md), [staged plan](./docs/IMPLEMENTATION_PLAN.md)).
@@ -101,6 +100,7 @@ and reminder scheduling app with a brutalist design system.
 ### Added
 
 #### Database & Schema
+
 - `notes` table: id, userId, title, content, category, priority, dueDate,
   scheduledDate, isCompleted, createdAt, updatedAt.
 - `reminders` table: id, noteId (cascade delete), reminderTime,
@@ -113,6 +113,7 @@ and reminder scheduling app with a brutalist design system.
 - Drizzle migrations (`drizzle/0000`–`0003`) and snapshot journal.
 
 #### Backend — AI & Categorization
+
 - LLM-based note categorization into Tasks, Deadlines, Schedule, Thoughts,
   Learning.
 - LLM-based priority detection (Low / Medium / High) and concise title
@@ -125,15 +126,17 @@ and reminder scheduling app with a brutalist design system.
   by a durable platform heartbeat instead of an in-process timer.
 
 #### Notifications
+
 - Push notification delivery through the Manus owner notification API.
 - Optional email delivery via provider-neutral webhook
   (`EMAIL_WEBHOOK_URL` / `EMAIL_WEBHOOK_API_KEY`).
 - Notification history/log view with sent, failed, and skipped states;
-  unconfigured channels are recorded as *skipped* rather than failing silently.
+  unconfigured channels are recorded as _skipped_ rather than failing silently.
 - Failed/skipped-only reminders remain pending so configuration issues are
   visible and retryable.
 
 #### Frontend
+
 - Brutalist design system: black background, oversized condensed white
   typography, red divider lines.
 - Dashboard layout with sidebar showing all 5 categories with item counts.
@@ -149,11 +152,13 @@ and reminder scheduling app with a brutalist design system.
 - Responsive mobile navigation (verified at 375px).
 
 #### Testing & Quality
+
 - Vitest suites for AI parsing/fallbacks, auth logout cookie handling, note
   export round-trips, templates, preferences, and notification delivery.
 - Route-level client code splitting (largest JS chunk reduced to ~416 kB).
 
 ### Known Limitations
+
 - Firefox and Safari cross-browser QA could not run in the development sandbox;
   perform those checks after deployment.
 - The sandbox preview URL is not a durable production callback target; create a
@@ -166,6 +171,6 @@ and reminder scheduling app with a brutalist design system.
 
 <div align="center">
 
-*© 2026 SmartNote Scheduler contributors · PolyForm Noncommercial License 1.0.0*
+_© 2026 SmartNote Scheduler contributors · PolyForm Noncommercial License 1.0.0_
 
 </div>

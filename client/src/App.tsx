@@ -46,10 +46,7 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme={loadPreferences().theme}
-        switchable
-      >
+      <ThemeProvider defaultTheme={loadPreferences().theme} switchable>
         <TooltipProvider>
           <Toaster />
           <Router />

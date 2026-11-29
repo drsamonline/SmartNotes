@@ -40,9 +40,7 @@ export function EditNoteDialog({
 }: EditNoteDialogProps) {
   const [title, setTitle] = useState(note?.title || "");
   const [content, setContent] = useState(note?.content || "");
-  const [priority, setPriority] = useState<"Low" | "Medium" | "High">(
-    note?.priority || "Medium"
-  );
+  const [priority, setPriority] = useState<"Low" | "Medium" | "High">(note?.priority || "Medium");
 
   // Sync form state when note changes
   useEffect(() => {
@@ -62,9 +60,7 @@ export function EditNoteDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-black border-2 border-white max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="text-white text-2xl font-bold">
-            EDIT NOTE
-          </DialogTitle>
+          <DialogTitle className="text-white text-2xl font-bold">EDIT NOTE</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4 py-4">

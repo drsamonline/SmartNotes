@@ -14,6 +14,6 @@ export default tseslint.config(
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
       ],
     },
-  },
+  }
   // react-hooks plugin is not installed; enable those rules only when it is added as a devDependency.
 );

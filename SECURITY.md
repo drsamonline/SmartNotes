@@ -8,7 +8,7 @@ The current release and the `main` branch are supported. Older tags are not main
 
 **Please do not open a public issue.**
 
-Report privately to sohilmomin2000@gmail.com, or use GitHub's private security advisory on this repository (*Security → Report a vulnerability*). A private advisory is preferred: it keeps the report, the fix and the release in one place.
+Report privately to sohilmomin2000@gmail.com, or use GitHub's private security advisory on this repository (_Security → Report a vulnerability_). A private advisory is preferred: it keeps the report, the fix and the release in one place.
 
 Please include:
 
@@ -19,12 +19,12 @@ Please include:
 
 ## What to expect
 
-| Stage | Target |
-| --- | --- |
-| Acknowledgement | within 48 hours |
-| Initial assessment | within 7 days |
-| Fix for a critical issue | within 30 days |
-| Public disclosure | coordinated with you, after a fix ships |
+| Stage                    | Target                                  |
+| ------------------------ | --------------------------------------- |
+| Acknowledgement          | within 48 hours                         |
+| Initial assessment       | within 7 days                           |
+| Fix for a critical issue | within 30 days                          |
+| Public disclosure        | coordinated with you, after a fix ships |
 
 This is a single-maintainer project, so these are targets rather than a contract. If a report goes unanswered for a week, send a reminder to the same address.
 

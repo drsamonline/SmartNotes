@@ -20,7 +20,8 @@ export function filterNotes(notes: ExportableNote[], filters: ExportFilters) {
   const start = filters.startDate ? new Date(`${filters.startDate}T00:00:00`) : null;
   const end = filters.endDate ? new Date(`${filters.endDate}T23:59:59.999`) : null;
   return notes.filter((note) => {
-    if (filters.category && filters.category !== "All" && note.category !== filters.category) return false;
+    if (filters.category && filters.category !== "All" && note.category !== filters.category)
+      return false;
     if (!start && !end) return true;
     if (!note.createdAt) return false;
     const created = note.createdAt instanceof Date ? note.createdAt : new Date(note.createdAt);
@@ -45,7 +46,16 @@ function escapeCsv(value: string) {
 }
 
 export function notesToCsv(notes: ExportableNote[]) {
-  const headers = ["Title", "Content", "Category", "Priority", "Completed", "Due Date", "Scheduled Date", "Created At"];
+  const headers = [
+    "Title",
+    "Content",
+    "Category",
+    "Priority",
+    "Completed",
+    "Due Date",
+    "Scheduled Date",
+    "Created At",
+  ];
   const rows = notes.map((note) => [
     note.title,
     note.content,
@@ -56,14 +66,29 @@ export function notesToCsv(notes: ExportableNote[]) {
     formatDate(note.scheduledDate),
     formatDate(note.createdAt),
   ]);
-  return [headers, ...rows].map((row) => row.map((value) => escapeCsv(String(value))).join(",")).join("\n");
+  return [headers, ...rows]
+    .map((row) => row.map((value) => escapeCsv(String(value))).join(","))
+    .join("\n");
 }
 
 export function notesToMarkdown(notes: ExportableNote[], exportedAt = new Date()) {
-  const lines = ["# SmartNote Scheduler Export", "", `Exported: ${exportedAt.toISOString()}`, "", `Total notes: ${notes.length}`, ""];
+  const lines = [
+    "# SmartNote Scheduler Export",
+    "",
+    `Exported: ${exportedAt.toISOString()}`,
+    "",
+    `Total notes: ${notes.length}`,
+    "",
+  ];
   for (let index = 0; index < notes.length; index += 1) {
     const note = notes[index];
-    lines.push(`## ${index + 1}. ${note.title}`, "", `- **Category:** ${note.category}`, `- **Priority:** ${note.priority}`, `- **Status:** ${note.isCompleted ? "Completed" : "Pending"}`);
+    lines.push(
+      `## ${index + 1}. ${note.title}`,
+      "",
+      `- **Category:** ${note.category}`,
+      `- **Priority:** ${note.priority}`,
+      `- **Status:** ${note.isCompleted ? "Completed" : "Pending"}`
+    );
     if (note.dueDate) lines.push(`- **Due:** ${formatDate(note.dueDate)}`);
     if (note.scheduledDate) lines.push(`- **Scheduled:** ${formatDate(note.scheduledDate)}`);
     lines.push("", note.content.trim(), "");

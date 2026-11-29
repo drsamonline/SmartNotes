@@ -48,7 +48,7 @@ async function recordDelivery(
   status: DeliveryStatus,
   title: string,
   content: string,
-  error?: string,
+  error?: string
 ) {
   try {
     await createNotificationLog({
@@ -71,7 +71,7 @@ async function deliverPush(
   note: Note,
   reminder: Reminder,
   title: string,
-  content: string,
+  content: string
 ): Promise<DeliveryResult> {
   try {
     const delivered = await notifyOwner({ title, content });
@@ -90,7 +90,7 @@ async function deliverEmail(
   note: Note,
   reminder: Reminder,
   title: string,
-  content: string,
+  content: string
 ): Promise<DeliveryResult> {
   const user = await getUserById(note.userId);
   if (!ENV.emailWebhookUrl) {
@@ -110,9 +110,7 @@ async function deliverEmail(
       headers: {
         accept: "application/json",
         "content-type": "application/json",
-        ...(ENV.emailWebhookApiKey
-          ? { authorization: `Bearer ${ENV.emailWebhookApiKey}` }
-          : {}),
+        ...(ENV.emailWebhookApiKey ? { authorization: `Bearer ${ENV.emailWebhookApiKey}` } : {}),
       },
       body: JSON.stringify({
         to: user.email,

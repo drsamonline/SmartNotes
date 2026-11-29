@@ -73,9 +73,11 @@ export const notesRouter = router({
   importBackup: protectedProcedure
     // The shape lives in `shared/noteBackup.ts` so the browser importer cannot
     // disagree with this schema — a disagreement used to reject whole batches.
-    .input(z.object({
-      notes: z.array(backupNoteSchema).max(BACKUP_MAX_NOTES),
-    }))
+    .input(
+      z.object({
+        notes: z.array(backupNoteSchema).max(BACKUP_MAX_NOTES),
+      })
+    )
     .mutation(async ({ input, ctx }) => {
       for (const note of input.notes) {
         const dueDate = note.dueDate ? new Date(note.dueDate) : undefined;
@@ -120,15 +122,13 @@ export const notesRouter = router({
   /**
    * Get a single note by ID
    */
-  get: protectedProcedure
-    .input(z.object({ id: z.number() }))
-    .query(async ({ input, ctx }) => {
-      const note = await getNoteById(input.id);
-      if (!note || note.userId !== ctx.user.id) {
-        throw new Error("Note not found");
-      }
-      return note;
-    }),
+  get: protectedProcedure.input(z.object({ id: z.number() })).query(async ({ input, ctx }) => {
+    const note = await getNoteById(input.id);
+    if (!note || note.userId !== ctx.user.id) {
+      throw new Error("Note not found");
+    }
+    return note;
+  }),
 
   /**
    * Update a note
@@ -159,8 +159,7 @@ export const notesRouter = router({
       if (input.dueDate !== undefined) updateData.dueDate = input.dueDate;
       if (input.scheduledDate !== undefined) updateData.scheduledDate = input.scheduledDate;
 
-      const dateChanged =
-        input.dueDate !== undefined || input.scheduledDate !== undefined;
+      const dateChanged = input.dueDate !== undefined || input.scheduledDate !== undefined;
       const completionChanged =
         input.isCompleted !== undefined && input.isCompleted !== note.isCompleted;
 

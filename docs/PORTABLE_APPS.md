@@ -27,13 +27,13 @@ Windows and Linux — without Electron bloat._
 
 ## 🎯 What "Portable" Means Here
 
-| Property | Requirement |
-|---|---|
-| **No installer required** | Unzip → double-click `SmartNote.exe` / run `./smartnote.AppImage` |
-| **No system Node.js** | Runtime embedded in the artifact |
-| **No external database server** | Data must live in a local file (SQLite) or optional remote MySQL |
-| **Self-contained state** | All user data under one folder (portable mode) or OS app-data dir |
-| **Offline-first core** | Notes CRUD works with zero network; AI/notifications degrade gracefully |
+| Property                        | Requirement                                                             |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| **No installer required**       | Unzip → double-click `SmartNote.exe` / run `./smartnote.AppImage`       |
+| **No system Node.js**           | Runtime embedded in the artifact                                        |
+| **No external database server** | Data must live in a local file (SQLite) or optional remote MySQL        |
+| **Self-contained state**        | All user data under one folder (portable mode) or OS app-data dir       |
+| **Offline-first core**          | Notes CRUD works with zero network; AI/notifications degrade gracefully |
 
 ---
 
@@ -41,14 +41,14 @@ Windows and Linux — without Electron bloat._
 
 Verified against the codebase (v1.0.0):
 
-| Constraint | Location | Implication |
-|---|---|---|
-| DB is **MySQL-only** (`drizzle-orm/mysql2`) | `server/db.ts` | Must add a SQLite adapter for offline portable use |
-| Auth depends on **external OAuth server** | `server/_core/oauth.ts`, `OAUTH_SERVER_URL` | Portable builds need a local/dev identity fallback (single-user mode) |
-| AI + notifications call **platform APIs** | `server/_core/llm.ts`, `notification.ts`, `env.ts` | Already fail-soft; keep as optional online features |
-| Heartbeat cron hits `POST /api/scheduled/process-reminders` | `server/_core/heartbeat.ts` | Portable build needs an **in-process interval timer** instead |
-| Server already bundles cleanly via esbuild ESM | `package.json → build` | Great starting point for single-file compilation |
-| Static client served by same Express process | `server/_core/vite.ts` | One binary can serve UI + API — ideal for portability |
+| Constraint                                                  | Location                                           | Implication                                                           |
+| ----------------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------- |
+| DB is **MySQL-only** (`drizzle-orm/mysql2`)                 | `server/db.ts`                                     | Must add a SQLite adapter for offline portable use                    |
+| Auth depends on **external OAuth server**                   | `server/_core/oauth.ts`, `OAUTH_SERVER_URL`        | Portable builds need a local/dev identity fallback (single-user mode) |
+| AI + notifications call **platform APIs**                   | `server/_core/llm.ts`, `notification.ts`, `env.ts` | Already fail-soft; keep as optional online features                   |
+| Heartbeat cron hits `POST /api/scheduled/process-reminders` | `server/_core/heartbeat.ts`                        | Portable build needs an **in-process interval timer** instead         |
+| Server already bundles cleanly via esbuild ESM              | `package.json → build`                             | Great starting point for single-file compilation                      |
+| Static client served by same Express process                | `server/_core/vite.ts`                             | One binary can serve UI + API — ideal for portability                 |
 
 ✅ Conclusion: the **web-server-in-a-box** model is perfect for portable apps.
 We only need: embedded runtime + embedded DB + local scheduling + data-dir logic.
@@ -57,12 +57,12 @@ We only need: embedded runtime + embedded DB + local scheduling + data-dir logic
 
 ## ⚖️ Option Analysis
 
-| Option | Artifact size | RAM | Startup | Effort | Verdict |
-|---|---|---|---|---|---|
-| **A. Electron** (Chromium + Node) | ~180–260 MB | 300 MB+ | Slow | M | ❌ Bloat; violates your non-bloat rule. The UI is already a web app served locally — Chromium would be re-added just to render it. |
-| **B. Tauri** (Rust shell + WebView2/WebKitGTK) | ~10–25 MB | Low | Fast | L (rewrite of deploy model + Rust toolchain) | ⚠️ Great long-term native-desktop option, but heavy migration now; WebView still required per-OS. |
-| **C. Single-file Node executable** (Node 20 SEA / `bun --compile` / Deno compile) serving the built SPA + embedded SQLite | ~60–90 MB (Node SEA) or ~95 MB (Bun) | ~50–80 MB | < 1 s | M | ✅ **Recommended.** Zero UI rewrite, true portable, browser-based rendering. |
-| **D. pkg-style wrapper around existing dist + portable zip with bundled Node** | ~70 MB | Same as C | Fast | S | ✅ **Fastest interim win** — ship this first while C is hardened. |
+| Option                                                                                                                    | Artifact size                        | RAM       | Startup | Effort                                       | Verdict                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | --------- | ------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **A. Electron** (Chromium + Node)                                                                                         | ~180–260 MB                          | 300 MB+   | Slow    | M                                            | ❌ Bloat; violates your non-bloat rule. The UI is already a web app served locally — Chromium would be re-added just to render it. |
+| **B. Tauri** (Rust shell + WebView2/WebKitGTK)                                                                            | ~10–25 MB                            | Low       | Fast    | L (rewrite of deploy model + Rust toolchain) | ⚠️ Great long-term native-desktop option, but heavy migration now; WebView still required per-OS.                                  |
+| **C. Single-file Node executable** (Node 20 SEA / `bun --compile` / Deno compile) serving the built SPA + embedded SQLite | ~60–90 MB (Node SEA) or ~95 MB (Bun) | ~50–80 MB | < 1 s   | M                                            | ✅ **Recommended.** Zero UI rewrite, true portable, browser-based rendering.                                                       |
+| **D. pkg-style wrapper around existing dist + portable zip with bundled Node**                                            | ~70 MB                               | Same as C | Fast    | S                                            | ✅ **Fastest interim win** — ship this first while C is hardened.                                                                  |
 
 ### Why C (+D as stepping stone) fits "non-bloat, no performance loss"
 
@@ -114,10 +114,10 @@ if (isPortable) setInterval(() => processDueReminders(), 60_000);
 
 ### 4. Data directory resolution (`--data-dir` aware)
 
-| OS | Default location | Portable override |
-|---|---|---|
+| OS      | Default location            | Portable override                                                   |
+| ------- | --------------------------- | ------------------------------------------------------------------- |
 | Windows | `%LOCALAPPDATA%\SmartNote\` | `.\Data\` next to exe if present (classic portable-apps convention) |
-| Linux | `~/.local/share/smartnote/` | `./Data/` next to binary |
+| Linux   | `~/.local/share/smartnote/` | `./Data/` next to binary                                            |
 
 Contents: `smartnote.db`, `config.env`, `logs/`, `backups/`, `secret.key`.
 
@@ -135,10 +135,10 @@ SmartNote.exe --version / --help
 
 ### 6. Compilation mechanics (two viable toolchains)
 
-| Toolchain | How | Notes |
-|---|---|---|
-| **Node 20+ SEA** | `esbuild bundle → all-in-one.js` → `postject` injects into `node` binary + `sea-config.json` assets (client `dist/public`, migrations) | Official-ish; assets read via `SEA.getBlock`/embedded fs |
-| **Bun** | `bun build server/_core/index.ts --compile --target=bun-windows-x64 / bun-linux-x64` ; static files embedded via `import.meta.withConfig` or shipped beside binary | Simplest cross-compile matrix; adds Bun runtime (~95 MB) |
+| Toolchain        | How                                                                                                                                                                | Notes                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| **Node 20+ SEA** | `esbuild bundle → all-in-one.js` → `postject` injects into `node` binary + `sea-config.json` assets (client `dist/public`, migrations)                             | Official-ish; assets read via `SEA.getBlock`/embedded fs |
+| **Bun**          | `bun build server/_core/index.ts --compile --target=bun-windows-x64 / bun-linux-x64` ; static files embedded via `import.meta.withConfig` or shipped beside binary | Simplest cross-compile matrix; adds Bun runtime (~95 MB) |
 
 Recommendation: prototype with **Bun** (fastest path), fall back to **Node SEA** if you must stay strictly on Node. Both produce the same UX contract above.
 
@@ -199,13 +199,13 @@ SmartNote-linux-x64-portable.tar.gz
 
 ## ⚠️ Risks & Mitigations
 
-| Risk | Likelihood | Mitigation |
-|---|---|---|
-| `better-sqlite3` native module inside SEA | Med | Use prebuilt `.node` shipped beside binary (Phase 1) or Bun's built-in `bun:sqlite` (zero native deps) ← strong reason to prototype Bun |
-| Antivirus false positives on unsigned `.exe` | Med | Code-sign with an OV certificate (~$70–400/yr) before public release; document for internal use |
-| Users expect "app window", get browser tab | Low–Med | Phase 3 Tauri/webview flag; or ship `--app` Chrome/Edge mode shortcut (`msedge --app=URL`) at zero cost |
-| MySQL↔SQLite dialect drift in queries | Med | Contract tests (#47) run against **both** drivers in CI |
-| Ports firewalls on corporate machines | Low | Already auto-selects free port; add `--host` bind option |
+| Risk                                         | Likelihood | Mitigation                                                                                                                              |
+| -------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `better-sqlite3` native module inside SEA    | Med        | Use prebuilt `.node` shipped beside binary (Phase 1) or Bun's built-in `bun:sqlite` (zero native deps) ← strong reason to prototype Bun |
+| Antivirus false positives on unsigned `.exe` | Med        | Code-sign with an OV certificate (~$70–400/yr) before public release; document for internal use                                         |
+| Users expect "app window", get browser tab   | Low–Med    | Phase 3 Tauri/webview flag; or ship `--app` Chrome/Edge mode shortcut (`msedge --app=URL`) at zero cost                                 |
+| MySQL↔SQLite dialect drift in queries       | Med        | Contract tests (#47) run against **both** drivers in CI                                                                                 |
+| Ports firewalls on corporate machines        | Low        | Already auto-selects free port; add `--host` bind option                                                                                |
 
 ---
 
@@ -222,8 +222,8 @@ Before implementation starts, we need these four calls:
 
 <div align="center">
 
-*Effort estimates for all of the above are staged in
-[`IMPLEMENTATION_PLAN.md`](./IMPLEMENTATION_PLAN.md) (Stages 0–5).*
+_Effort estimates for all of the above are staged in
+[`IMPLEMENTATION_PLAN.md`](./IMPLEMENTATION_PLAN.md) (Stages 0–5)._
 
 **© 2026 SmartNote Scheduler contributors · PolyForm Noncommercial License 1.0.0**
 

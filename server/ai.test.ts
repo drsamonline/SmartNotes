@@ -80,7 +80,6 @@ describe("AI Service - Date/Time Extraction", () => {
       expect(result.date?.getDay()).toBe(5); // Friday
     });
   });
-
 });
 
 describe("AI Service - Category Detection", () => {
@@ -122,7 +121,14 @@ describe("AI Service - Category Detection", () => {
 
 describe("AI Service - Priority Detection", () => {
   it("should identify high priority indicators", () => {
-    const highPriorityKeywords = ["urgent", "asap", "critical", "important", "immediately", "emergency"];
+    const highPriorityKeywords = [
+      "urgent",
+      "asap",
+      "critical",
+      "important",
+      "immediately",
+      "emergency",
+    ];
     highPriorityKeywords.forEach((keyword) => {
       expect(keyword).toBeTruthy();
     });

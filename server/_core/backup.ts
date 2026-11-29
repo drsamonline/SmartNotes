@@ -35,7 +35,7 @@ function run(cmd: string, args: string[]): Promise<void> {
     const child = spawn(cmd, args, { stdio: "ignore" });
     child.on("error", reject);
     child.on("exit", (code) =>
-      code === 0 ? resolve() : reject(new Error(`${cmd} exited with ${code}`)),
+      code === 0 ? resolve() : reject(new Error(`${cmd} exited with ${code}`))
     );
   });
 }
@@ -71,7 +71,8 @@ function buildStoredZip(entries: ZipEntry[]): Buffer {
   const central: Buffer[] = [];
   let offset = 0;
   const now = new Date();
-  const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xffff;
+  const dosTime =
+    ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xffff;
   const dosDate =
     (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xffff;
 
@@ -165,7 +166,13 @@ export async function createBackupZip(label = "manual"): Promise<BackupResult> {
   // Prefer system `zip` when available (smaller, standard archives); only pass
   // files that actually exist.
   const dir = path.dirname(getSqliteDbPath());
-  const candidates = ["smartnote.db", "smartnote.db-wal", "smartnote.db-shm", ".env", ".session-secret"]
+  const candidates = [
+    "smartnote.db",
+    "smartnote.db-wal",
+    "smartnote.db-shm",
+    ".env",
+    ".session-secret",
+  ]
     .map((f) => path.join(dir, f))
     .filter((f) => fs.existsSync(f));
   try {

@@ -15,7 +15,6 @@
  */
 import { and, desc, eq, lte } from "drizzle-orm";
 
-
 import { ENV } from "../_core/env";
 import { createLogger } from "../_core/logging";
 import { getDataDir, getSqliteDbPath } from "../_core/paths";
@@ -44,9 +43,9 @@ const log = createLogger("db");
 
 export type DbDriver = "mysql" | "sqlite";
 
-type AnyTable = any;  
+type AnyTable = any;
 // A query-builder-capable drizzle instance for either dialect.
-type AnyDb = any;  
+type AnyDb = any;
 
 let _driver: DbDriver | null = null;
 let _db: AnyDb | null = null;
@@ -73,7 +72,10 @@ export function __resetDbForTests(): void {
 export function closeDb(): void {
   if (_db) {
     // mysql2/promise pool → .end(); better-sqlite3 → .close()
-    const endable = _db as unknown as { end?: () => Promise<unknown>; $client?: { close?: () => void } };
+    const endable = _db as unknown as {
+      end?: () => Promise<unknown>;
+      $client?: { close?: () => void };
+    };
     try {
       if (typeof endable.end === "function") void endable.end();
       else if (typeof endable.$client?.close === "function") endable.$client.close();
@@ -148,7 +150,7 @@ async function createConnection(driver: DbDriver): Promise<AnyDb> {
   }
   const [{ drizzle }, Database] = await Promise.all([
     import("drizzle-orm/better-sqlite3"),
-    import("better-sqlite3").then((m) => (m.default ?? m)),
+    import("better-sqlite3").then((m) => m.default ?? m),
   ]);
   getDataDir(); // ensure dir exists before opening the file
   const client = new (Database as typeof import("better-sqlite3"))(getSqliteDbPath());
@@ -168,7 +170,9 @@ export async function getDb(): Promise<AnyDb | null> {
   }
   try {
     _db = await createConnection(driver);
-    log.info(`Storage ready (driver=${driver}${driver === "sqlite" ? `, file=${getSqliteDbPath()}` : ""})`);
+    log.info(
+      `Storage ready (driver=${driver}${driver === "sqlite" ? `, file=${getSqliteDbPath()}` : ""})`
+    );
   } catch (error) {
     log.error("Failed to open database", error);
     return null;
@@ -193,12 +197,22 @@ interface Tables {
 
 function tables(driver: DbDriver): Tables {
   return driver === "mysql"
-    ? { users: mysqlUsers, notes: mysqlNotes, reminders: mysqlReminders, notificationLogs: mysqlNotificationLogs }
-    : { users: sqliteUsers, notes: sqliteNotes, reminders: sqliteReminders, notificationLogs: sqliteNotificationLogs };
+    ? {
+        users: mysqlUsers,
+        notes: mysqlNotes,
+        reminders: mysqlReminders,
+        notificationLogs: mysqlNotificationLogs,
+      }
+    : {
+        users: sqliteUsers,
+        notes: sqliteNotes,
+        reminders: sqliteReminders,
+        notificationLogs: sqliteNotificationLogs,
+      };
 }
 
 /** Normalise a row coming back from either driver into app-shaped values. */
- 
+
 function normalizeRow<T extends Record<string, any>>(row: T): T {
   for (const key of Object.keys(row)) {
     const v = row[key];
@@ -227,7 +241,7 @@ async function insertReturningId(
   driver: DbDriver,
   db: AnyDb,
   table: AnyTable,
-  values: Record<string, unknown>,
+  values: Record<string, unknown>
 ): Promise<number> {
   const prepared: Record<string, unknown> = {};
   for (const [k, val] of Object.entries(values)) prepared[k] = await toSqlValue(val, driver);
@@ -359,7 +373,7 @@ export async function getUserNotes(userId: number): Promise<Note[]> {
 /** Get notes by category for a user */
 export async function getNotesByCategory(
   userId: number,
-  category: "Tasks" | "Deadlines" | "Schedule" | "Thoughts" | "Learning",
+  category: "Tasks" | "Deadlines" | "Schedule" | "Thoughts" | "Learning"
 ): Promise<Note[]> {
   const db = await getDb();
   if (!db) return [];

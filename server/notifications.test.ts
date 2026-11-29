@@ -87,7 +87,7 @@ describe("processPendingReminders", () => {
       expect.objectContaining({
         method: "POST",
         body: expect.stringContaining('"to":"user@example.com"'),
-      }),
+      })
     );
     expect(mocks.markReminderAsSent).toHaveBeenCalledWith(emailReminder.id);
   });
