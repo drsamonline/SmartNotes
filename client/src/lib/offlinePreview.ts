@@ -1,3 +1,14 @@
+/*
+ * Ported from drsamonline/smartnote-scheduler, which carried it under the MIT
+ * licence (see that repository's LICENSE). Kept with its notice intact: MIT grants
+ * that permission and this project's PolyForm Noncommercial terms sit on top of it,
+ * not in place of it.
+ *
+ * What it is: a keyword classifier that names a note's category, priority and time
+ * locally, so a review can be shown while the model is unreachable. Nothing calls it
+ * yet - wiring it into the compose box is open work, not done work.
+ */
+
 export type PreviewCategory = "Tasks" | "Deadlines" | "Schedule" | "Thoughts" | "Learning";
 export type PreviewPriority = "Low" | "Medium" | "High";
 
