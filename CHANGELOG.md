@@ -1,5 +1,21 @@
 ## Unreleased
 
+- **`smartnote-scheduler` is folded in, and retired.** This app was held in two
+  repositories: this one, and `drsamonline/smartnote-scheduler` — an earlier build, last
+  pushed on 2026-11-11, 757 KB against this tree's 110 MB. Of its 161 files, everything
+  but one had already been superseded here: `server/db.ts` by `server/db/` (with the
+  SQLite driver and schema), `.prettierrc` by `.prettierrc.json`, and its three
+  screenshots and guide by `docs/`.
+
+  The exception is `client/src/lib/offlinePreview.ts`: a keyword classifier that names a
+  note's category, priority and time locally, so the compose box can show a review while
+  the model is unreachable. It is ported here with its test
+  (`server/offlinePreview.test.ts`, 3 assertions, all passing), and it is **not yet
+  wired into the compose box** — said plainly rather than implied, because a utility
+  nothing calls is not a feature. The old repository's user guide was not carried over:
+  it documents the earlier build's MySQL-and-tRPC shape, and a guide that describes
+  software that no longer exists is worse than no guide.
+
 - **The type check runs now, and it covers the tests too.** `npm run check`
   (`tsc --noEmit`) was in `package.json` from the beginning and no workflow ever ran
   it, so a type error shipped for as long as no test happened to execute the line it
