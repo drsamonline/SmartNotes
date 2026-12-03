@@ -2,6 +2,11 @@
 
 # 🗒️ SmartNote Scheduler
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="SmartNotes — Notes that schedule themselves — write in plain English and the note is classified, prioritised, dated and reminded. React 19 + tRPC, SQLite or MySQL, portable Windows and Linux builds, offline mode. The app's only home since the earlier build was merged into it." width="100%">
+</p>
+<!-- visual:end -->
 
 ![Screenshot](docs/shot.png)
 **AI-powered notes · reminders · scheduling — write in plain English and it files itself.**
