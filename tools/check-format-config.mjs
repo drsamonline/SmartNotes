@@ -23,11 +23,13 @@
  *      A text match would pass on a pattern prettier does not actually honour.
  *   3. A source file is NOT ignored, so the ignore list cannot be widened until
  *      the gate stops seeing the tree.
+ *   4. The format gate is WIRED INTO CI and can fail — `test.yml` runs
+ *      `npm run format:check` as a step of its own and no step of that workflow is
+ *      `continue-on-error`. A check nobody runs is the hole this file is about;
+ *      a check that cannot fail is the same hole with a green tick on it.
  *
- * It prints, but does not fail on, how many files a full `prettier --check .`
- * would still change: the tree is not formatted to this config yet (138 files on
- * 2026-11-27), and that is a separate, reviewable decision — not something a
- * guard should block a pull request over.
+ * The tree is formatted to this config as of chore/reformat, so the guard no
+ * longer prints a pending-file count: there is nothing pending to report.
  */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -138,6 +140,50 @@ try {
   }
 } catch (err) {
   bad(`not ignored: ${SOURCE}`, `prettier could not resolve it: ${err.message}`);
+}
+
+// --- 4. the format gate is wired into CI, and it can fail -------------------
+//
+// `format:check` existing in package.json proves nothing: this repository has
+// three gates that existed and ran nowhere. So the workflow is read as text with
+// its full-line comments stripped — a step named in a comment is not a step — and
+// the gate has to be a `run:` line that actually invokes it.
+
+const WORKFLOW = ".github/workflows/test.yml";
+let workflow = null;
+try {
+  workflow = readFileSync(path.join(root, WORKFLOW), "utf8");
+  ok(`read ${WORKFLOW}`);
+} catch (err) {
+  bad(`read ${WORKFLOW}`, `could not read it: ${err.message}`);
+}
+
+if (workflow) {
+  const live = workflow
+    .split("\n")
+    .filter((line) => !/^\s*#/.test(line))
+    .join("\n");
+
+  if (/^\s*run:\s*npm run format:check\s*$/m.test(live)) {
+    ok(`${WORKFLOW} runs \`npm run format:check\` as a step`);
+  } else {
+    bad(
+      `${WORKFLOW} runs \`npm run format:check\` as a step`,
+      "the format gate is not wired into CI. A check nobody runs guards a " +
+        "developer's machine, not the code — and the tree is formatted, so this " +
+        "gate costs one step and catches the first un-formatted file."
+    );
+  }
+
+  if (/continue-on-error:\s*true/.test(live)) {
+    bad(
+      "no step in the workflow is continue-on-error",
+      "a gate marked continue-on-error reports a failure nobody has to fix, " +
+        "which is the same as not running it."
+    );
+  } else {
+    ok("no step in the workflow is continue-on-error");
+  }
 }
 
 // --- verdict ----------------------------------------------------------------
