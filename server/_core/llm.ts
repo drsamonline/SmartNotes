@@ -103,9 +103,7 @@ export type JsonSchema = {
 export type OutputSchema = JsonSchema;
 
 export type ResponseFormat =
-  | { type: "text" }
-  | { type: "json_object" }
-  | { type: "json_schema"; json_schema: JsonSchema };
+  { type: "text" } | { type: "json_object" } | { type: "json_schema"; json_schema: JsonSchema };
 
 const ensureArray = (value: MessageContent | MessageContent[]): MessageContent[] =>
   Array.isArray(value) ? value : [value];

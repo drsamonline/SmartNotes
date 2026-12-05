@@ -18,9 +18,8 @@ async function main() {
   }
   process.env.DB_DRIVER = "sqlite"; // seed only targets the portable driver
 
-  const { getDataDir, getSqliteDbPath, openSqliteBootstrap } = await import(
-    "../server/_core/paths"
-  );
+  const { getDataDir, getSqliteDbPath, openSqliteBootstrap } =
+    await import("../server/_core/paths");
   const { SQLITE_DDL } = await import("../server/db/index");
 
   getDataDir();
