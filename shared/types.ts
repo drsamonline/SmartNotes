@@ -1,3 +1,6 @@
+/* deliberately un-formatted for the red proof */
+const PROOF_RED =   {   a:1,   b :  2 }
+
 /**
  * Unified type exports
  * Import shared types from this single entry point.
