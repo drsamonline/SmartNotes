@@ -204,7 +204,7 @@ SmartNote-linux-x64-portable.tar.gz
 | `better-sqlite3` native module inside SEA    | Med        | Use prebuilt `.node` shipped beside binary (Phase 1) or Bun's built-in `bun:sqlite` (zero native deps) ← strong reason to prototype Bun |
 | Antivirus false positives on unsigned `.exe` | Med        | Code-sign with an OV certificate (~$70–400/yr) before public release; document for internal use                                         |
 | Users expect "app window", get browser tab   | Low–Med    | Phase 3 Tauri/webview flag; or ship `--app` Chrome/Edge mode shortcut (`msedge --app=URL`) at zero cost                                 |
-| MySQL↔SQLite dialect drift in queries       | Med        | Contract tests (#47) run against **both** drivers in CI                                                                                 |
+| MySQL↔SQLite dialect drift in queries        | Med        | Contract tests (#47) run against **both** drivers in CI                                                                                 |
 | Ports firewalls on corporate machines        | Low        | Already auto-selects free port; add `--host` bind option                                                                                |
 
 ---

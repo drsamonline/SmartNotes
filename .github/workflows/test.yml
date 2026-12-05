@@ -54,10 +54,23 @@ jobs:
         # grepping .prettierignore, so a pattern prettier does not honour fails here
         # instead of failing to protect a file.
         #
-        # The tree itself is not yet formatted to the pinned config (138 files on
-        # 2026-11-27), so this gates the CONFIGURATION, not the tree. Turning on
-        # `format:check` as a gate is a separate, reviewable reformat.
+        # This gates the CONFIGURATION, not the tree: which files a write may
+        # touch. The tree is now formatted to that config (chore/reformat), and
+        # the next step gates the TREE — but the two are kept apart, because a
+        # widened ignore list makes a tree check pass by not looking at anything.
         run: npm run format:config
+
+      - name: Check the formatting of the whole tree
+        # `format:check` is `prettier --check .` and it has existed since the
+        # project started while nothing ran it, so an unformatted file could land
+        # and every gate stayed green. The step above cannot catch that: it proves
+        # the ignore list, not the tree. This one is the tree.
+        #
+        # Proven red before it was proposed, not after: on the throwaway branch
+        # `proof/format-check-red` a single file was un-formatted and this step
+        # failed on it while the rest of the job stayed green. A gate that has
+        # never been seen to fail is a green light that checked nothing.
+        run: npm run format:check
 
       - name: Run the test suite
         # A suite that runs zero tests is a green light that checked nothing, so
