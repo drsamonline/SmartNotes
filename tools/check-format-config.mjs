@@ -186,6 +186,90 @@ if (workflow) {
   }
 }
 
+// --- 5. the version is PINNED, and the pin is the version that installs ------
+//
+// `"prettier": "^3.6.2"` is a range, not a pin. It resolved 3.9.9 in the lockfile,
+// the tree was formatted by 3.9.9, and the gate's FIRST CI run then failed on four
+// files that pass locally — the formatter's version was a matter of when the
+// install happened. A gate whose formatter can move under it is not a gate, so the
+// spec is exact here and this section holds all three copies of it together: the
+// manifest, the lockfile's root entry (which `npm ci` compares against the
+// manifest) and the resolved tree (which is what actually formats the files).
+//
+// The fourth copy is the prettier this file just imported. That is the one that
+// matters most: if the guard checks the pin against a formatter that is not the one
+// the gate runs, it is measuring its own copy and not the gate.
+
+const EXACT = /^\d+\.\d+\.\d+$/;
+
+function readJson(rel) {
+  try {
+    return JSON.parse(readFileSync(path.join(root, rel), "utf8"));
+  } catch (err) {
+    bad(`read ${rel}`, `could not read or parse it: ${err.message}`);
+    return null;
+  }
+}
+
+const manifest = readJson("package.json");
+const lock = readJson("package-lock.json");
+
+let pinned = null;
+
+if (manifest) {
+  const spec = manifest.devDependencies?.prettier;
+  if (typeof spec === "string" && EXACT.test(spec)) {
+    pinned = spec;
+    ok(`package.json pins prettier to ${spec}`);
+  } else {
+    bad(
+      "package.json pins prettier to an exact version",
+      `found ${JSON.stringify(spec)}. A range lets the formatter change on the ` +
+        `next install, so the format gate can go red on a tree nobody edited. ` +
+        `Pin it with \`npm install --save-exact --save-dev prettier@<version>\`.`
+    );
+  }
+}
+
+if (lock && pinned) {
+  const lockSpec = lock.packages?.[""]?.devDependencies?.prettier;
+  if (lockSpec === pinned) {
+    ok(`package-lock.json's root entry carries the same spec (${lockSpec})`);
+  } else {
+    bad(
+      "package-lock.json's root entry carries the same spec as package.json",
+      `the manifest says ${JSON.stringify(pinned)}, the lockfile says ` +
+        `${JSON.stringify(lockSpec)}. \`npm ci\` refuses a tree where these two ` +
+        `disagree, so the fix is the pair, not one of them.`
+    );
+  }
+
+  const resolved = lock.packages?.["node_modules/prettier"]?.version;
+  if (resolved === pinned) {
+    ok(`package-lock.json resolves prettier ${resolved}, which is the pin`);
+  } else {
+    bad(
+      "package-lock.json resolves the pinned version",
+      `the pin is ${JSON.stringify(pinned)} but the lockfile installs ` +
+        `${JSON.stringify(resolved)}. The pin is what CI installs, so a lockfile ` +
+        `that resolves something else is the same drift one layer down.`
+    );
+  }
+}
+
+if (pinned) {
+  if (prettier.version === pinned) {
+    ok(`the imported prettier is ${prettier.version}, which is the pin`);
+  } else {
+    bad(
+      "the imported prettier is the pinned version",
+      `this guard imported prettier ${prettier.version} while the pin is ` +
+        `${JSON.stringify(pinned)}. The guard would then be checking the config ` +
+        `against a formatter the gate never runs. Re-install so they match.`
+    );
+  }
+}
+
 // --- verdict ----------------------------------------------------------------
 
 if (failures > 0) {
